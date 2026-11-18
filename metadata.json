@@ -1,0 +1,6 @@
+{
+  "name": "El Camino del Ingeniero - 3D Cyber Edition",
+  "description": "Juego de acción y plataformas 3D cyberpunk donde encarnas a un ingeniero de combate con armas de plasma, trajes apex y nanotecnología.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
