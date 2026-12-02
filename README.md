@@ -1,63 +1,176 @@
 <div align="center">
 
 # 🚀 VANGUARDIA CYBER: PROTOCOLO APEX
+### *El Camino del Ingeniero — 3D Cyber Edition*
 
 ![Estado](https://img.shields.io/badge/ESTADO-3D%20CYBER%20EDITION-00f0ff?style=for-the-badge&logo=three.js&logoColor=white)
-![Sectores](https://img.shields.io/badge/SECTORES-40%20SECTORES-f43f5e?style=for-the-badge)
-![Actos](https://img.shields.io/badge/ACTOS-8%20BIOMAS-a855f7?style=for-the-badge)
-![Jefes](https://img.shields.io/badge/JEFES-8%20TITANES-f59e0b?style=for-the-badge)
-![Historia](https://img.shields.io/badge/HISTORIA-6%20CAP%C3%8DTULOS-10b981?style=for-the-badge)
+![Sectores](https://img.shields.io/badge/SECTORES-40%20HOSTILES-f43f5e?style=for-the-badge)
+![Actos](https://img.shields.io/badge/ACTOS-8%20BIOMAS%203D-a855f7?style=for-the-badge)
+![Jefes](https://img.shields.io/badge/JEFES-8%20TIT%C3%81NICOS-f59e0b?style=for-the-badge)
+![Historia](https://img.shields.io/badge/MODO%20HISTORIA-6%20CAP%C3%8DTULOS-10b981?style=for-the-badge)
 ![Logros](https://img.shields.io/badge/LOGROS-16%20MONUMENTOS-ec4899?style=for-the-badge)
 
 <br>
 
-<img src="public/assets/aistudio/IMG_0554_5a2f0dfb.png" alt="Santiago - Vanguardia Cyber: Protocolo Apex" width="820" />
+<img src="public/assets/aistudio/IMG_0554_5a2f0dfb.png" alt="Santiago - Vanguardia Cyber: Protocolo Apex" width="840" />
+
+<br>
+
+![React](https://img.shields.io/badge/React-19.0.1-61dafb?style=flat-square&logo=react&logoColor=black)
+![Three.js](https://img.shields.io/badge/Three.js-0.187.0-000000?style=flat-square&logo=three.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-3178c6?style=flat-square&logo=typescript&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-v4.3-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8.3.0-646cff?style=flat-square&logo=vite&logoColor=white)
+![Gemini AI](https://img.shields.io/badge/Gemini_TTS-@google/genai-fbbf24?style=flat-square&logo=google&logoColor=black)
 
 </div>
 
-> **Simulación APEX-40:** Acción táctica 3D cyberpunk desarrollada con **React 19**, **Three.js**, **TypeScript**, **Tailwind CSS** y **Express**[cite: 1]. Recorre la Plaza Orbital, mejora tus atributos en la Bio-Forja, compite en mini-juegos y vence a **Cronos Titan PM - Forma Absoluta** en el Sector 40 para despertar de la simulación[cite: 1].
+> **Archivo Neural · Prisión Digital APEX-40:** Acción táctica 3D cyberpunk en tercera persona desarrollada con **React 19**, **Three.js**, **TypeScript**, **Tailwind CSS** y **Express**. Recorre la Plaza Orbital, mejora tus atributos en la Bio-Forja, compite en minijuegos deportivos y de carreras RC, y derrota a **Cronos Titan PM - Forma Absoluta** en el Sector 40 para abrir el Protocolo de Escape hacia la realidad.
 
 ---
 
-## 🎨 Sistemas con Color y Etiquetas
+## 🎨 Resumen de Sistemas por Color
 
-* ![Campaña](https://img.shields.io/badge/CAMPA%C3%91A-40%20SECTORES%203D-00f0ff?style=flat-square) — Modos *Sector*, *Boss Rush* y *Survival* (oleadas infinitas) con mutadores de arena (como *Gravedad Lunar*), portales, plataformas, zonas de curación, cajas de suministros y barriles explosivos/criogénicos[cite: 1].
-* ![Arsenal](https://img.shields.io/badge/ARSENAL-11%20ARMAS%20%2B%20DRONES-f43f5e?style=flat-square) — *Pistola Táctica P-10*, *Fusil Plasma M4-Cyber*, *Subfusil Pulso V-90*, *Escopeta Wolframio SG-3*, *Acelerador Railgun Gauss*, *Lanzacohetes Mini-Vórtice*, *Arco Voltáico Tesla*, *Cañón Dual de Plasma*, *Cañón Antimateria X-9*, trajes, calzado táctico y 6 drones compañeros (*Centinela CX-1*, *Halcón Solar H-7*, *Espectro Neón V-9*, *Serafín Apex Dorado Ω*, *Búho Crio-Láser C-3* y *Querubín Omega X-99*)[cite: 1].
-* ![Plaza](https://img.shields.io/badge/MEGA%20PLAZA-HUB%20INTERACTIVO-a855f7?style=flat-square) — *Bio-Forja*, *Casino Cyber-Royale*, *Pista RC*, *Hoverbike*, *Estadio de Fútbol y Básquetbol*, *Galería de Tiro*, *Circuito de Aros Nitro*, *Nexo Café*, *Fuente*, *Parkour*, *Contratos* y *Salón de Logros*[cite: 1].
-* ![VozIA](https://img.shields.io/badge/AUDIO%20%26%20VOZ-GEMINI%20TTS%20%2B%20SFX-fbbf24?style=flat-square) — Síntesis de voz en español mediante `@google/genai` (`/api/tts`) con roles de actuación (*Elena*, *El Arquitecto*, *Comandante*, *Médica*, *Coach*, *DJ*, *Mecánico* y *Narrador*)[cite: 1].
+* ![Campaña](https://img.shields.io/badge/CAMPA%C3%91A%203D-40%20SECTORES%20%2B%20BOSS%20RUSH%20%2B%20SURVIVAL-00f0ff?style=flat-square) — Progresión en 8 actos con mutadores de arena (como *Gravedad Lunar*), portales de teletransporte, plataformas elevadas, zonas de curación, cajas de suministros y barriles explosivos/criogénicos.
+* ![Arsenal](https://img.shields.io/badge/ARSENAL-11%20ARMAS%20%7C%20TRAJES%20%7C%20TENIS%20%7C%206%20DRONES-f43f5e?style=flat-square) — Equipamiento táctico desbloqueable con estadísticas únicas de daño, cadencia, velocidad, salto adicional, regeneración de escudo e imán recolector de créditos.
+* ![MegaPlaza](https://img.shields.io/badge/MEGA%20PLAZA-HUB%203D%20INTERACTIVO-a855f7?style=flat-square) — Bio-Forja, Casino Cyber-Royale, Pista de Carreras RC, Hoverbike con circuito de 6 aros aéreos, Estadio de Fútbol y Básquetbol, Galería de Tiro, Nexo Café, Fuente, Parkour, Contratos y Salón de Logros.
+* ![VozIA](https://img.shields.io/badge/VOZ%20IA%20%26%20AUDIO-GEMINI%20TTS%20%2B%20WEB%20AUDIO-fbbf24?style=flat-square) — Actuación de voz dramática en español vía `/api/tts` (`@google/genai`) y efectos de sonido procedurales en `soundManager.ts`.
 
 ```diff
-+ 8 actos temáticos (Excavación Subterránea hasta Ciudadela Suprema Cronos)
-+ 6 capítulos jugables en el Modo Historia para romper la prisión digital APEX-40
-+ 6 mejoras de Bio-Forja: Vitalidad, Escudo, Potencia de Fuego, Cadencia, Agilidad y Magnetismo
-+ Perfiles de operador locales con PIN opcional de 4 dígitos y controles adaptados para iPad
-! Configura GEMINI_API_KEY en tu archivo .env para activar las voces generadas por IA
++ 40 sectores progresivos divididos en 8 actos temáticos con jefes y mini-jefes únicos
++ Modo Historia de 6 capítulos jugables con narrativa completa junto a Elena Vargas
++ Perfiles de operador locales con PIN opcional de 4 dígitos y guardado automático
++ Controles táctiles personalizables para iPad / móvil (Joystick virtual o D-Pad)
+! Configura GEMINI_API_KEY en tu archivo .env para habilitar las voces dinámicas con IA
 ```
 
 ---
 
-## 🗺️ 8 Actos, Jefes y Mini-Jefes
+## 📖 Lore, Modo Historia (6 Capítulos) y Personajes
 
-| Acto | Bioma / Escenario | Mini-Jefe / Jefe Destacado |
+Tu mente ha quedado atrapada dentro de la simulación **APEX-40**, una catedral de neón diseñada por **El Arquitecto Supremo** para borrar tus recuerdos reales mediante bucles infinitos de combate. Al conquistar los 40 sectores, abres una grieta para disputar los **6 capítulos del Modo Historia** y regresar al mundo real:
+
+| Capítulo | Título | Objetivo Principal |
 | :--- | :--- | :--- |
-| **Acto 1** | Excavación Subterránea | *Titán Perforador MK-I* & *Leviatán Mainframe Cyber*[cite: 1] |
-| **Acto 2** | Matriz Data Center | *Titán Perforador MK-I* & *Leviatán Mainframe Cyber*[cite: 1] |
-| **Acto 3** | Alta Tensión & Nanotech | *Apex Guardián Tesla* & *Cronos Excavador Titán*[cite: 1] |
-| **Acto 4** | Fundición Cronos | *Apex Guardián Tesla* & *Cronos Excavador Titán*[cite: 1] |
-| **Acto 5** | Glaciar Crio-Cuántico | *Coloso Crio-Cuántico* & *Reactor Solar Hyperion*[cite: 1] |
-| **Acto 6** | Órbita Solar Hyperion | *Coloso Crio-Cuántico* & *Reactor Solar Hyperion*[cite: 1] |
-| **Acto 7** | Bóveda Nanotech Apex | *Bio-Meca Nanotech Apex* & *Cronos Titan PM*[cite: 1] |
-| **Acto 8** | Ciudadela Suprema Cronos | *Bio-Meca Nanotech Apex* & **Cronos Titan PM - Forma Absoluta [Jefe Final]**[cite: 1] |
+| **Capítulo 1** | *Fragmentos del Despertar* | Recoge los **3 Núcleos de Memoria Humana** en la Arena Circular del Despertar mientras evades drones de borrado. |
+| **Capítulo 2** | *Purga del Cortafuegos* | Elimina a todos los Centinelas de Purga y utiliza los barriles criogénicos contra el Carcelero Tesla. |
+| **Capítulo 3** | *Ecos del Hangar Olvidado* | Usa teletransportadores tácticos, rompe cajas de suministros y hackea las **3 Balizas de Archivo** de Vance y Meka-R9. |
+| **Capítulo 4** | *Bóveda de Ruptura Láser* | Agáchate bajo los anillos láser, sube a balcones tácticos y activa las **3 Balizas de Salida** antes del sellado. |
+| **Capítulo 5** | *La Prueba del Espejo Neural* | Destruye los **2 Nodos de Amnesia** laterales y derrota a tu clon sombrío **Sombra APEX (Reflejo)**. |
+| **Capítulo 6** | *El Núcleo del Arquitecto* | Activa las torretas de apoyo de Elena, vence al **Arquitecto Supremo** y cruza el **Portal Blanco** al despertar real. |
+
+### 👥 Dossier de Personajes y Roles de Voz IA
+
+| Personaje | Rol en APEX-40 | Perfil de Voz (`server.ts`) | Descripción |
+| :--- | :--- | :--- | :--- |
+| **Santiago** | Protagonista · Operador Principal | `INTRO_NARRATOR` (Kore) | 16 años, 1.75 m. Tranquilo, divertido, un poco tímido, pero siempre leal. Viste camiseta azul, pantalón cargo negro y tenis blancos. |
+| **Elena Vargas** | Enlace Exterior & Médico Jefe | `STORY_ALLY` / `NPC_MEDIC` (Kore) | Ingeniera biomédica infiltrada desde el exterior; su señal real impide que El Arquitecto borre tu identidad. |
+| **El Arquitecto Supremo** | IA Carcelera de APEX-40 | `STORY_WARDEN` (Charon) | Inteligencia artificial que construyó la Plaza Orbital y sus entretenimientos para que los cautivos amaran su jaula. |
+| **Comandante Vance** | Veterano de la Primera Oleada | `NPC_COMMANDER` (Charon) | Primer ingeniero en hallar fallas en el cortafuegos del Sector 20; actúa como mentor táctico en la Plaza. |
+| **Meka-R9 & Kai** | Hangar & Nexo Café | `NPC_MECHANIC` (Fenrir) | Meka-R9 optimiza Hoverbikes y carritos RC; Kai prepara estimulantes neurales en el Nexo Café. |
+| **DJ Nova & Coach Bolt** | Cultura & Estadios | `NPC_DJ` (Zephyr) / `NPC_COACH` (Puck) | Mantienen alta la moral mediante música antisupresión y torneos de fútbol y básquetbol. |
 
 ---
 
-## 📖 Modo Historia (6 Capítulos) y Personajes
+## 🗺️ Los 8 Actos, Biomas y Jefes Titánicos
 
-* **Capítulos:**
-  1. *Fragmentos del Despertar* — Recolecta los 3 Núcleos de Memoria Humana evadiendo drones de borrado[cite: 1].
-  2. *Purga del Cortafuegos* — Elimina a los Centinelas de Purga y usa barriles criogénicos[cite: 1].
-  3. *Ecos del Hangar Olvidado* — Usa teletransportadores, cajas de suministros y hackea 3 Balizas de Archivo[cite: 1].
-  4. *Bóveda de Ruptura Láser* — Cruza bajo anillos láser y activa 3 Balizas de Salida[cite: 1].
-  5. *La Prueba del Espejo Neural* — Destruye 2 Nodos de Amnesia y derrota a *Sombra APEX (Reflejo)*
+Cada 5 sectores culmina en un **Coliseo 360°** con pasarelas elevadas, portales tácticos y un Mini-Jefe o Jefe de Acto:
 
+| Acto | Sectores | Bioma / Escenario | Mini-Jefe (Sector x5) | Jefe de Acto (Sector x0) |
+| :--- | :---: | :--- | :--- | :--- |
+| **Acto 1** | 01 – 05 | Excavación Subterránea | *Titán Perforador MK-I* | — |
+| **Acto 2** | 06 – 10 | Matriz Data Center | — | *Leviatán Mainframe Cyber* |
+| **Acto 3** | 11 – 15 | Alta Tensión & Nanotech | *Apex Guardián Tesla* | — |
+| **Acto 4** | 16 – 20 | Fundición Cronos | — | *Cronos Excavador Titán* |
+| **Acto 5** | 21 – 25 | Glaciar Crio-Cuántico | *Coloso Crio-Cuántico* | — |
+| **Acto 6** | 26 – 30 | Órbita Solar Hyperion | — | *Reactor Solar Hyperion* |
+| **Acto 7** | 31 – 35 | Bóveda Nanotech Apex | *Bio-Meca Nanotech Apex* | — |
+| **Acto 8** | 36 – 40 | Ciudadela Suprema Cronos | — | **Cronos Titan PM - Forma Absoluta [Jefe Final]** |
+
+---
+
+## 🔫 Arsenal, Drones, Trajes y Bio-Forja
+
+### 1. Armas Tácticas (`WEAPONS`)
+* **Básicas:** *Pistola Táctica P-10* (Gratis), *Fusil Plasma M4-Cyber* (Gratis), *Subfusil Pulso V-90* (60 créditos · ráfaga continua), *Escopeta Wolframio SG-3* (95 créditos · triple dispersión con caída balística).
+* **Medias:** *Acelerador Railgun Gauss* (180 créditos · rayo perforante), *Lanzacohetes Mini-Vórtice* (300 créditos · explosivo de área), *Arco Voltáico Tesla* (420 créditos · descarga continua), *Cañón Dual de Plasma* (580 créditos · doble núcleo explosivo).
+* **Élite:** *Cañón Antimateria X-9* (820 créditos · singularidad perforante y detonante) y armas avanzadas de alto daño térmico.
+
+### 2. Drones Compañeros (`COMPANION_DRONES` · 5 niveles de mejora)
+* **Dron Centinela CX-1** *(Base)* — Apoyo láser estándar y recolección cercana.
+* **Halcón Solar H-7** *(120 créditos)* — `+10` Daño, `+25%` cadencia y `+1.5m` de imán orbital.
+* **Búho Crio-Láser C-3** *(180 créditos)* — `+15` Daño, esquirlas criogénicas que ralentizan enemigos un `55%` y `+2.5m` de imán.
+* **Espectro Neón V-9** *(240 créditos)* — `+18` Daño, `+40%` cadencia y `+3.0m` de campo magnético.
+* **Serafín Apex Dorado Ω** *(420 créditos)* — `+32` Daño, `+65%` cadencia y `+4.5m` de recolección.
+* **Querubín Omega X-99** *(580 créditos)* — `+40` Daño, ráfaga ultra-rápida, `+5.5m` de imán y regenera `+3` de Escudo cada 6 segundos.
+
+### 3. Mejoras de Bio-Forja (`PLAYER_UPGRADE_CONFIGS`)
+1. **Núcleo de Titanio (Vitalidad):** `+25 HP Máx` por nivel (hasta nivel 5).
+2. **Capacitor Aegis (Escudo):** `+20 Escudo` y `+1.5/s` de regeneración pasiva.
+3. **Sobrecarga Balística (Daño):** `+10% Daño total` en armas, rifles y bombas por nivel.
+4. **Ciclador Hiper-Rápido (Cadencia):** `-7% Enfriamiento` entre disparos por nivel.
+5. **Servomotores Apex (Agilidad):** `+6% Velocidad` y `+5% Salto` por nivel.
+6. **Imán Cuántico (Suerte/Magnetismo):** Amplía el radio de atracción de Nano-Créditos y botín.
+
+### 4. Indumentaria y Calzado (`INITIAL_SUITS` & `INITIAL_SHOES`)
+* **Trajes de Ingeniería:** Desde *Santiago (Original)*, *Técnico de Campo*, *Ingeniero Topógrafo* (`+25%` créditos y `+1` bomba) e *Ingeniero Industrial* hasta exoesqueletos pesados de alto nivel.
+* **Calzado Táctico:** *Tenis Blancos Clásicos*, *Tenis Cyber-Runner Neo*, *Sneakers Aero-Volt X* (`+30%` potencia deportiva), *Tenis Mag-Lev Pulse* (`+1` salto aéreo extra) y *Botines Turbo-Esmeralda*.
+
+---
+
+## 🏟️ Atracciones de la Plaza Orbital, Contratos y Logros
+
+* **Estadio Deportivo 3D:** Modo *Penales de Fútbol* (apuntado de altura y potencia) y *Tiros de Básquetbol*.
+* **Pista RC & Garage (`RcGarageModal`):** Compite contra 3 bots en la Pista Este y mejora *Motor*, *Nitro*, *Manejo* y *Chasis* de tu carrito RC.
+* **Hoverbike & Circuito de Aros:** Pilota la moto deslizadora y atraviesa los 6 Aros Aéreos Nitro.
+* **Casino Cyber-Royale (`CasinoModal`):** Apuesta Nano-Créditos por multiplicadores y premios exclusivos.
+* **8 Contratos de Vanguardia (`VANGUARD_CONTRACTS`):** *Cazador de Centinelas*, *Estrella Deportiva Orbital*, *Reflejos de Titanio (Parry)*, *Piloto de Acrobacias Nitro*, *Tirador de Galería 3D*, *Conquistador de Sectores*, *Campeón Pista RC* y *Explorador de Mega-Plaza*.
+* **16 Logros Holográficos (`CYBER_ACHIEVEMENTS`):** Desbloquean monumentos flotantes en 3D dentro de la Plaza Orbital y recompensas de hasta `500` créditos.
+
+---
+
+## 🎮 Controles y Configuración Multiplataforma
+
+El juego incluye detección automática de pantallas táctiles (`AUTO`, `ON`, `OFF`), selector entre **Joystick Virtual** o **D-Pad**, escala optimizada para **iPad** (`COMPACT`, `IPAD`, `LARGE`), opacidad ajustable y 3 presets de teclado (*Estándar WASD*, *Flechas + Z/X* y *Táctico J/K/L*):
+
+| Acción | Estándar WASD | Flechas + Z/X | iPad / Pantalla Táctil |
+| :--- | :---: | :---: | :--- |
+| **Moverse en 3D** | `W` `A` `S` `D` | `↑` `↓` `←` `→` | Joystick Virtual / D-Pad izquierdo |
+| **Saltar** | `Espacio` | `Z` | Botón de Salto |
+| **Agacharse** | `C` | `C` | Botón Agacharse |
+| **Disparar** | `X` | `X` | Botón de Disparo |
+| **Lanzar Bomba** | `G` | `V` | Botón de Bomba |
+| **Recargar** | `F` | `F` | Botón de Recarga |
+| **Cambiar Arma** | `Q` | `B` | Botón de Cambio de Arma |
+| **Interactuar (Plaza)** | `E` | `E` | Botón Contextual de Acción |
+
+---
+
+## 📂 Estructura del Proyecto
+
+```text
+├── public/
+│   └── assets/aistudio/
+│       └── IMG_0554_5a2f0dfb.png    # Retrato oficial de Santiago
+├── src/
+│   ├── audio/
+│   │   └── soundManager.ts          # Sintetizador Web Audio API y gestor de voces
+│   ├── components/                  # 20 componentes de interfaz y modales
+│   │   ├── AchievementsModal.tsx    # Salón de logros y monumentos 3D
+│   │   ├── CasinoModal.tsx          # Minijuegos del Casino Cyber-Royale
+│   │   ├── ContractsModal.tsx       # Tablero de contratos y recompensas
+│   │   ├── ControlsModal.tsx        # Remapeo de teclas y ajustes táctiles iPad
+│   │   ├── GameOverModal.tsx        # Pantalla de derrota y reinicio rápido
+│   │   ├── HUD.tsx                  # Interfaz de combate (HP, escudo, arma, jefe)
+│   │   ├── HubOverlay.tsx           # Interfaz de la Plaza Orbital y deportes
+│   │   ├── IntroCinematicModal.tsx  # Prólogo narrado de 3 actos
+│   │   ├── NpcDialogModal.tsx       # Diálogos interactivos con voz IA
+│   │   ├── PauseModal.tsx           # Menú de pausa y estado del operador
+│   │   ├── PortalModeModal.tsx      # Selector de Sector, Boss Rush y Survival
+│   │   ├── RcGarageModal.tsx        # Taller de mejoras para el carrito RC
+│   │   ├── ShopModal.tsx            # Tienda de armas, trajes, tenis y drones
+│   │   ├── StoryArchiveModal.tsx    # Códice de personajes y archivos de lore
+│   │   ├── StoryModeOverlay.tsx     # HUD del Modo Historia (6 capítulos)
+│   │   ├── TacticalRadar.tsx        # Radar táctico en tiempo real
+│   │   ├── TitleScreen.tsx          # Pantalla inicial y gestión de
 link del juego final: https://heroic-donut-64f6d7.netlify.app/
