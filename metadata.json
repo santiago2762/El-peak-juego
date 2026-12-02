@@ -1,6 +1,6 @@
 {
-  "name": "El Camino del Ingeniero - 3D Cyber Edition",
-  "description": "Juego de acción y plataformas 3D cyberpunk donde encarnas a un ingeniero de combate con armas de plasma, trajes apex y nanotecnología.",
+  "name": "Vanguardia Cyber: Protocolo Apex",
+  "description": "Acción táctica 3D cyberpunk en 40 sectores hostiles. Mejora tus atributos de combate, equipa exoesqueletos y armas de plasma, apuesta en el Casino Cyber-Royale y desafía al Arquero 3D antes de enfrentar a 8 jefes titánicos.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

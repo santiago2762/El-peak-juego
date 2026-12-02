@@ -4,31 +4,476 @@
  */
 
 import {
+  ArenaFormat,
+  ArenaMutatorDef,
+  ArenaMutatorId,
+  ArenaNodeConfig,
+  ArenaTeleporterData,
+  CompanionDroneInfo,
   CoverBlockData,
   ExplosiveBarrelData,
+  HealingZoneData,
   JumpPadData,
   LaserGateData,
   LevelConfig,
   PlatformData,
+  PlayerUpgradeConfig,
+  PlayerUpgrades,
+  RcUpgradeConfig,
+  RcUpgrades,
   ShoeInfo,
+  SpeedPadData,
   SuitInfo,
+  SupplyCrateData,
+  VanguardContractDef,
   WeaponInfo,
   WeaponType,
 } from './types';
+import { getActLore } from './story';
+
+export const COMPANION_DRONES: CompanionDroneInfo[] = [
+  {
+    id: 'SENTINEL_CYAN',
+    name: 'Dron Centinela CX-1',
+    tag: 'BASE · TÁCTICO',
+    cost: 0,
+    bodyColor: 0x0f172a,
+    glowColor: 0x00f0ff,
+    accentHex: '#00f0ff',
+    damageBonus: 0,
+    fireRateBonus: 1.0,
+    magnetBonus: 0,
+    perkDescription: 'Dron aliado estándar: dispara apoyo láser y recoge Nano-Créditos cercanos.',
+  },
+  {
+    id: 'SOLAR_FALCON',
+    name: 'Halcón Solar H-7',
+    tag: 'ASALTO · FUEGO RÁPIDO',
+    cost: 120,
+    bodyColor: 0x7c2d12,
+    glowColor: 0xf97316,
+    accentHex: '#f97316',
+    damageBonus: 10,
+    fireRateBonus: 1.25,
+    magnetBonus: 1.5,
+    perkDescription: '+10 Daño de apoyo, +25% cadencia y +1.5m de imán recolector orbital.',
+  },
+  {
+    id: 'PHANTOM_ROSE',
+    name: 'Espectro Neón V-9',
+    tag: 'AVANZADO · IMÁN',
+    cost: 240,
+    bodyColor: 0x4a044e,
+    glowColor: 0xf43f5e,
+    accentHex: '#f43f5e',
+    damageBonus: 18,
+    fireRateBonus: 1.4,
+    magnetBonus: 3.0,
+    perkDescription: '+18 Daño de apoyo, +40% cadencia y potente campo magnético de créditos (+3m).',
+  },
+  {
+    id: 'APEX_GOLD',
+    name: 'Serafín Apex Dorado Ω',
+    tag: 'ÉLITE · SUPREMO',
+    cost: 420,
+    bodyColor: 0x78350f,
+    glowColor: 0xfacc15,
+    accentHex: '#facc15',
+    damageBonus: 32,
+    fireRateBonus: 1.65,
+    magnetBonus: 4.5,
+    perkDescription: 'Dron supremo: +32 Daño, +65% cadencia y recolección de largo alcance (+4.5m).',
+  },
+  {
+    id: 'CRYO_OWL',
+    name: 'Búho Crio-Láser C-3',
+    tag: 'TÁCTICO · CONGELACIÓN',
+    cost: 180,
+    bodyColor: 0x082f49,
+    glowColor: 0x38bdf8,
+    accentHex: '#38bdf8',
+    damageBonus: 15,
+    fireRateBonus: 1.3,
+    magnetBonus: 2.5,
+    weaponType: 'CRYO_SHARD',
+    perkDescription: '+15 Daño, dispara esquirlas criogénicas que ralentizan enemigos un 55% y +2.5m imán.',
+  },
+  {
+    id: 'TITAN_SERAPH',
+    name: 'Querubín Omega X-99',
+    tag: 'SUPREMO · ESCUDO ACTIVO',
+    cost: 580,
+    bodyColor: 0x31102f,
+    glowColor: 0x2dd4bf,
+    accentHex: '#2dd4bf',
+    damageBonus: 40,
+    fireRateBonus: 1.75,
+    magnetBonus: 5.5,
+    shieldRegenAmount: 3,
+    perkDescription: '+40 Daño, ráfaga ultra-rápida y regenera +3 de Escudo cada 6s en combate.',
+  },
+];
+
+export const DRONE_UPGRADE_COSTS = [60, 130, 220, 340, 480];
+
+export const ARENA_MUTATORS: Record<ArenaMutatorId, ArenaMutatorDef> = {
+  NONE: {
+    id: 'NONE',
+    name: 'Estabilidad Orbital Nominal',
+    shortTag: 'ESTÁNDAR',
+    description: 'Parámetros físicos y económicos estándar sin anomalías.',
+    accentHex: '#94a3b8',
+  },
+  LUNAR_GRAVITY: {
+    id: 'LUNAR_GRAVITY',
+    name: 'Anomalía: Gravedad Lunar',
+    shortTag: 'GRAVEDAD BAJA',
+    description: 'Gravedad reducida al 65% para saltos acrobáticos y combates aéreos prolongados.',
+    accentHex: '#38bdf8',
+  },
+  HYPER_SPEED: {
+    id: 'HYPER_SPEED',
+    name: 'Anomalía: Flujo Hiper-Cinético',
+    shortTag: '+25% VELOCIDAD',
+    description: 'Sobrecarga motriz de la arena: +25% de velocidad de desplazamiento táctico.',
+    accentHex: '#22d3ee',
+  },
+  DOUBLE_CREDITS: {
+    id: 'DOUBLE_CREDITS',
+    name: 'Anomalía: Lluvia de Nano-Créditos',
+    shortTag: 'CRÉDITOS x2',
+    description: 'Todas las recompensas y monedas recogidas en esta arena valen el doble.',
+    accentHex: '#fbbf24',
+  },
+  GLASS_CANNON: {
+    id: 'GLASS_CANNON',
+    name: 'Anomalía: Sobrecarga Crítica',
+    shortTag: 'DAÑO +35% GLOBAL',
+    description: 'Tanto tus armas como las descargas hostiles infligen +35% de daño.',
+    accentHex: '#f43f5e',
+  },
+};
+
+export function getSectorMutator(sector: number): ArenaMutatorId {
+  if (sector <= 1 || sector % 5 === 0) return 'NONE';
+  if (sector % 6 === 0) return 'DOUBLE_CREDITS';
+  if (sector % 4 === 0) return 'LUNAR_GRAVITY';
+  if (sector % 3 === 0) return 'HYPER_SPEED';
+  if (sector % 7 === 0) return 'GLASS_CANNON';
+  return 'NONE';
+}
+
+export const VANGUARD_CONTRACTS: VanguardContractDef[] = [
+  {
+    id: 'HUNTER_KILLS',
+    title: 'Cazador de Centinelas',
+    description: 'Derrota 15 enemigos en sectores, Boss Rush u Oleadas Infinitas.',
+    target: 15,
+    rewardCoins: 90,
+    accentHex: '#f43f5e',
+  },
+  {
+    id: 'STADIUM_PRO',
+    title: 'Estrella Deportiva Orbital',
+    description: 'Suma 5 goles en Fútbol o canastas en Básquet dentro de la Plaza.',
+    target: 5,
+    rewardCoins: 85,
+    accentHex: '#10b981',
+  },
+  {
+    id: 'PARRY_ACE',
+    title: 'Reflejos de Titanio (Parry)',
+    description: 'Intercepta 4 proyectiles enemigos usando Dash [Shift] justo a tiempo.',
+    target: 4,
+    rewardCoins: 140,
+    accentHex: '#38bdf8',
+  },
+  {
+    id: 'RING_MASTER',
+    title: 'Piloto de Acrobacias Nitro',
+    description: 'Completa el circuito completo de los 6 Aros Aéreos de la Plaza Orbital.',
+    target: 1,
+    rewardCoins: 150,
+    accentHex: '#22d3ee',
+  },
+  {
+    id: 'GALLERY_SHARPSHOOTER',
+    title: 'Tirador de Galería 3D',
+    description: 'Acierta 10 blancos móviles en la Galería de Tiro al Este de la Plaza.',
+    target: 10,
+    rewardCoins: 110,
+    accentHex: '#f59e0b',
+  },
+  {
+    id: 'SECTOR_CONQUEROR',
+    title: 'Conquistador de Sectores',
+    description: 'Supera 3 sectores o rondas de Boss Rush / Oleadas.',
+    target: 3,
+    rewardCoins: 220,
+    accentHex: '#a855f7',
+  },
+  {
+    id: 'RC_CHAMPION',
+    title: 'Campeón Pista RC',
+    description: 'Gana 1 carrera con tu carrito RC contra los 3 bots en la Pista Este.',
+    target: 1,
+    rewardCoins: 160,
+    accentHex: '#00f0ff',
+  },
+  {
+    id: 'EXPLORER_PLAZA',
+    title: 'Explorador de Mega-Plaza',
+    description: 'Visita y activa 4 atracciones: Nexo Café, Fuente, Pista de Baile, Códice o Parkour.',
+    target: 4,
+    rewardCoins: 120,
+    accentHex: '#a855f7',
+  },
+];
+
+export interface OperatorRankInfo {
+  title: string;
+  tier: number;
+  nextThreshold: number | null;
+  accentHex: string;
+}
+
+export function getOperatorRank(score: number): OperatorRankInfo {
+  if (score >= 45000) {
+    return { title: 'Soberano Cósmico Ω', tier: 6, nextThreshold: null, accentHex: '#f43f5e' };
+  }
+  if (score >= 22000) {
+    return { title: 'Leyenda Apex', tier: 5, nextThreshold: 45000, accentHex: '#facc15' };
+  }
+  if (score >= 10000) {
+    return { title: 'Comandante Vanguardia', tier: 4, nextThreshold: 22000, accentHex: '#a855f7' };
+  }
+  if (score >= 4000) {
+    return { title: 'Teniente Cyber', tier: 3, nextThreshold: 10000, accentHex: '#00f0ff' };
+  }
+  if (score >= 1200) {
+    return { title: 'Cabo Táctico', tier: 2, nextThreshold: 4000, accentHex: '#34d399' };
+  }
+  return { title: 'Recluta Orbital', tier: 1, nextThreshold: 1200, accentHex: '#94a3b8' };
+}
+
+export const BOSS_RUSH_ROSTER: Array<{
+  bossKey: string;
+  type: 'MINIBOSS' | 'BOSS';
+  name: string;
+  hp: number;
+  damage: number;
+  points: number;
+  themeColor: number;
+}> = [
+  {
+    bossKey: 'MINIBOSS_DRILL',
+    type: 'MINIBOSS',
+    name: '1/8 · TITÁN PERFORADOR MK-I',
+    hp: 950,
+    damage: 20,
+    points: 1800,
+    themeColor: 0xf59e0b,
+  },
+  {
+    bossKey: 'BOSS_DATA',
+    type: 'BOSS',
+    name: '2/8 · LEVIATÁN MAINFRAME',
+    hp: 1550,
+    damage: 24,
+    points: 3000,
+    themeColor: 0xa855f7,
+  },
+  {
+    bossKey: 'MINIBOSS_TESLA',
+    type: 'MINIBOSS',
+    name: '3/8 · APEX GUARDIÁN TESLA',
+    hp: 1850,
+    damage: 25,
+    points: 3400,
+    themeColor: 0x3b82f6,
+  },
+  {
+    bossKey: 'BOSS_CRONOS_EXCAVATOR',
+    type: 'BOSS',
+    name: '4/8 · CRONOS EXCAVADOR TITÁN',
+    hp: 2400,
+    damage: 28,
+    points: 4500,
+    themeColor: 0xf97316,
+  },
+  {
+    bossKey: 'MINIBOSS_CRYO',
+    type: 'MINIBOSS',
+    name: '5/8 · COLOSO CRIO-CUÁNTICO',
+    hp: 2650,
+    damage: 29,
+    points: 5000,
+    themeColor: 0x38bdf8,
+  },
+  {
+    bossKey: 'BOSS_HYPERION',
+    type: 'BOSS',
+    name: '6/8 · REACTOR SOLAR HYPERION',
+    hp: 3250,
+    damage: 32,
+    points: 6500,
+    themeColor: 0xfbbf24,
+  },
+  {
+    bossKey: 'MINIBOSS_NANOBEAST',
+    type: 'MINIBOSS',
+    name: '7/8 · BIO-MECA NANOTECH APEX',
+    hp: 3650,
+    damage: 33,
+    points: 7200,
+    themeColor: 0x10b981,
+  },
+  {
+    bossKey: 'BOSS_CRONOS_ABSOLUTE',
+    type: 'BOSS',
+    name: '8/8 · CRONOS TITAN ABSOLUTO',
+    hp: 4600,
+    damage: 36,
+    points: 10000,
+    themeColor: 0xf43f5e,
+  },
+];
+
+export const DEFAULT_PLAYER_UPGRADES: PlayerUpgrades = {
+  vitality: 0,
+  shieldCore: 0,
+  firepower: 0,
+  fireRate: 0,
+  agility: 0,
+  luckMagnet: 0,
+};
+
+export const PLAYER_UPGRADE_CONFIGS: PlayerUpgradeConfig[] = [
+  {
+    key: 'vitality',
+    name: 'Núcleo de Titanio (Vitalidad)',
+    shortTag: 'SALUD MÁXIMA',
+    description: 'Refuerza la estructura bio-mecánica del traje para resistir mayor castigo en combate.',
+    bonusPerLevel: '+25 HP Máx por nivel',
+    costs: [45, 95, 160, 240, 350],
+    maxLevel: 5,
+    accentColor: '#10b981',
+  },
+  {
+    key: 'shieldCore',
+    name: 'Capacitor Aegis (Escudo)',
+    shortTag: 'ESCUDO + REGEN',
+    description: 'Amplía la barrera energética y activa regeneración pasiva automática en misión.',
+    bonusPerLevel: '+20 Escudo y +1.5/s regen',
+    costs: [50, 105, 175, 260, 370],
+    maxLevel: 5,
+    accentColor: '#06b6d4',
+  },
+  {
+    key: 'firepower',
+    name: 'Sobrecarga Balística (Daño)',
+    shortTag: 'POTENCIA DE FUEGO',
+    description: 'Amplifica la salida energética de todas tus armas, rifles de casino y bombas tácticas.',
+    bonusPerLevel: '+10% Daño total por nivel',
+    costs: [55, 115, 190, 285, 400],
+    maxLevel: 5,
+    accentColor: '#f43f5e',
+  },
+  {
+    key: 'fireRate',
+    name: 'Ciclador Hiper-Rápido (Cadencia)',
+    shortTag: 'VELOCIDAD DE TIRO',
+    description: 'Reduce el tiempo de recarga entre disparos para saturar escudos enemigos y jefes.',
+    bonusPerLevel: '-7% Enfriamiento por nivel',
+    costs: [50, 105, 180, 270, 380],
+    maxLevel: 5,
+    accentColor: '#f59e0b',
+  },
+  {
+    key: 'agility',
+    name: 'Servomotores Apex (Agilidad)',
+    shortTag: 'MOVILIDAD + SALTO',
+    description: 'Optimiza propulsores de movimiento y respuesta de salto en combates y canchas 3D.',
+    bonusPerLevel: '+6% Velocidad y +5% Salto',
+    costs: [40, 90, 155, 235, 340],
+    maxLevel: 5,
+    accentColor: '#38bdf8',
+  },
+  {
+    key: 'luckMagnet',
+    name: 'Imán Cuántico Fortuna (Botín)',
+    shortTag: 'MONEDAS + IMÁN',
+    description: 'Aumenta tus ganancias en sectores y canchas y atrae monedas desde mucho más lejos.',
+    bonusPerLevel: '+12% Monedas y +1.5m Imán',
+    costs: [45, 95, 165, 250, 360],
+    maxLevel: 5,
+    accentColor: '#eab308',
+  },
+];
+
+export const DEFAULT_RC_UPGRADES: RcUpgrades = {
+  engine: 0,
+  nitro: 0,
+  handling: 0,
+  chassis: 0,
+};
+
+export const RC_UPGRADE_CONFIGS: RcUpgradeConfig[] = [
+  {
+    key: 'engine',
+    name: 'Motor Twin-Turbo RC',
+    shortTag: 'VELOCIDAD PUNTA',
+    description: 'Mejora el propulsor eléctrico del carrito RC y añade tomas de aire dobles al chasis.',
+    bonusPerLevel: '+9% Vel. Máxima y Aceleración',
+    costs: [40, 85, 150, 240],
+    maxLevel: 4,
+    accentColor: '#00f0ff',
+  },
+  {
+    key: 'nitro',
+    name: 'Capacitor Nitro Cuántico',
+    shortTag: 'NITRO + RECARGA',
+    description: 'Potencia el impulso turbo en rectas aéreas y acelera la recarga automática de nitro.',
+    bonusPerLevel: '+12% Potencia Turbo y +22% Recarga',
+    costs: [45, 95, 165, 255],
+    maxLevel: 4,
+    accentColor: '#facc15',
+  },
+  {
+    key: 'handling',
+    name: 'Aerodinámica & Agarre GT',
+    shortTag: 'GIRO + DERRAPE',
+    description: 'Alerón dual y neumáticos slick de precisión para tomar curvas y skyways sin perder tracción.',
+    bonusPerLevel: '+11% Agarre y Control en Curva',
+    costs: [35, 80, 140, 225],
+    maxLevel: 4,
+    accentColor: '#d946ef',
+  },
+  {
+    key: 'chassis',
+    name: 'Chasis Titanio & Escudo',
+    shortTag: 'BLINDAJE OBSTÁCULOS',
+    description: 'Refuerza la carrocería con jaula protectora para absorber impactos sin frenar el coche.',
+    bonusPerLevel: '-18% Penalización al Chocar',
+    costs: [35, 75, 135, 215],
+    maxLevel: 4,
+    accentColor: '#10b981',
+  },
+];
 
 export const INITIAL_SHOES: ShoeInfo[] = [
   {
     id: 'standard_boots',
-    name: 'Botas Tácticas Base',
-    styleTag: 'ESTÁNDAR · OBRA',
+    name: 'Tenis Blancos Clásicos',
+    styleTag: 'ORIGINAL · SANTIAGO',
     cost: 0,
-    primaryColor: 0x334155,
-    soleGlowColor: 0xf59e0b,
+    primaryColor: 0xf8fafc,
+    soleGlowColor: 0xe2e8f0,
     unlocked: true,
     speedBonus: 0,
     jumpBonus: 0,
     kickMultiplier: 1.0,
-    perkDescription: 'Calzado reglamentario con puntera reforzada y tracción equilibrada.',
+    perkDescription: 'Tenis deportivos blancos clásicos de Santiago con suela ligera y tracción equilibrada.',
   },
   {
     id: 'cyber_runner',
@@ -97,6 +542,68 @@ export const INITIAL_SHOES: ShoeInfo[] = [
     kickMultiplier: 1.75,
     extraJump: true,
     perkDescription: '+36% velocidad, +24% salto, +1 salto extra y tiros balísticos imparables.',
+  },
+  {
+    id: 'nebula_jets',
+    name: 'Propulsores Nébula GT',
+    styleTag: 'SUPREMO · IMPULSO VIOLETA',
+    cost: 490,
+    primaryColor: 0x7c3aed,
+    soleGlowColor: 0xc084fc,
+    unlocked: false,
+    speedBonus: 0.38,
+    jumpBonus: 0.25,
+    kickMultiplier: 1.8,
+    extraJump: true,
+    perkDescription: 'Turbinas Nébula GT: +38% velocidad, +25% salto, +1 salto aéreo y chute x1.80.',
+  },
+  // --- EXCLUSIVOS DEL CASINO (No disponibles en Zapatería) ---
+  {
+    id: 'casino_velvet',
+    name: 'Mocasines Cyber-Velvet',
+    styleTag: 'CASINO · EXCLUSIVO NORMAL',
+    cost: 0,
+    primaryColor: 0x9f1239,
+    soleGlowColor: 0xfbbf24,
+    unlocked: false,
+    speedBonus: 0.22,
+    jumpBonus: 0.12,
+    kickMultiplier: 1.48,
+    casinoExclusive: true,
+    casinoTier: 'NORMAL',
+    perkDescription: 'Exclusivo del Casino: +22% velocidad, +12% salto y suela dorada de precisión x1.48.',
+  },
+  {
+    id: 'casino_roulette_air',
+    name: 'Sneakers Ruleta Royale',
+    styleTag: 'CASINO · EXCLUSIVO PREMIUM',
+    cost: 0,
+    primaryColor: 0x7e22ce,
+    soleGlowColor: 0x34d399,
+    unlocked: false,
+    speedBonus: 0.34,
+    jumpBonus: 0.2,
+    kickMultiplier: 1.72,
+    extraJump: true,
+    casinoExclusive: true,
+    casinoTier: 'PREMIUM',
+    perkDescription: 'Premio Premium del Casino: +1 salto aéreo, +34% velocidad y tiros deportivos x1.72.',
+  },
+  {
+    id: 'casino_golden_crown',
+    name: 'Zapatillas Corona de Oro Ω',
+    styleTag: 'CASINO · JACKPOT SUPREMO',
+    cost: 0,
+    primaryColor: 0xfacc15,
+    soleGlowColor: 0xffffff,
+    unlocked: false,
+    speedBonus: 0.44,
+    jumpBonus: 0.28,
+    kickMultiplier: 1.95,
+    extraJump: true,
+    casinoExclusive: true,
+    casinoTier: 'PREMIUM',
+    perkDescription: 'Reliquia Jackpot del Casino: +44% velocidad, +28% salto, +1 salto extra y chute x1.95.',
   },
 ];
 
@@ -296,18 +803,151 @@ export const WEAPONS: Record<WeaponType, WeaponInfo> = {
     isExplosive: true,
     burstCount: 3,
   },
+
+  // --- EXCLUSIVAS DEL CASINO (No se venden en tienda) ---
+  CASINO_JACKPOT: {
+    id: 'CASINO_JACKPOT',
+    name: 'Fusil Fortuna Jackpot',
+    category: 'CASINO EXCLUSIVA · NORMAL',
+    description: 'Exclusiva del Casino: ráfaga doble de proyectiles dorados de alta cadencia.',
+    damage: 64,
+    fireRateCooldown: 0.2,
+    bulletSpeed: 42,
+    cost: 0,
+    unlocked: false,
+    color: 0xfbbf24,
+    coreColor: 0xffffff,
+    glowColor: '#fbbf24',
+    hasShellCasings: true,
+    gravityEffect: 0,
+    burstCount: 2,
+    casinoExclusive: true,
+    casinoTier: 'NORMAL',
+  },
+  CASINO_ROYAL_FLUSH: {
+    id: 'CASINO_ROYAL_FLUSH',
+    name: 'Rifle Láser Royal Flush',
+    category: 'CASINO EXCLUSIVA · PREMIUM',
+    description: 'Exclusiva del Casino: rayo imperial carmesí perforante de altísimo impacto.',
+    damage: 215,
+    fireRateCooldown: 0.32,
+    bulletSpeed: 80,
+    cost: 0,
+    unlocked: false,
+    color: 0xe11d48,
+    coreColor: 0xfef08a,
+    glowColor: '#f43f5e',
+    hasShellCasings: false,
+    gravityEffect: 0,
+    penetrating: true,
+    casinoExclusive: true,
+    casinoTier: 'PREMIUM',
+  },
+  CASINO_MIDAS_OMEGA: {
+    id: 'CASINO_MIDAS_OMEGA',
+    name: 'Destructor Dorado Midas Ω',
+    category: 'CASINO EXCLUSIVA · JACKPOT',
+    description: 'Exclusiva Premium del Casino: triple descarga dorada explosiva y perforante.',
+    damage: 295,
+    fireRateCooldown: 0.38,
+    bulletSpeed: 46,
+    cost: 0,
+    unlocked: false,
+    color: 0xfacc15,
+    coreColor: 0xffffff,
+    glowColor: '#fde047',
+    hasShellCasings: false,
+    gravityEffect: 0,
+    penetrating: true,
+    isExplosive: true,
+    burstCount: 3,
+    casinoExclusive: true,
+    casinoTier: 'PREMIUM',
+  },
+
+  // --- NUEVAS ARMAS ELEMENTALES Y GRAVITACIONALES ---
+  CHAIN_VOLT: {
+    id: 'CHAIN_VOLT',
+    name: 'Carabina Arco-Relámpago',
+    category: 'MEDIA · CADENA ELÉCTRICA',
+    description: 'Pernos voltaicos que saltan hasta a 2 enemigos cercanos (5.5m) al impactar.',
+    damage: 58,
+    fireRateCooldown: 0.24,
+    bulletSpeed: 42,
+    cost: 490,
+    unlocked: false,
+    color: 0x22d3ee,
+    coreColor: 0xffffff,
+    glowColor: '#22d3ee',
+    hasShellCasings: false,
+    gravityEffect: 0,
+    chainCount: 2,
+  },
+  CRYO_SHARD: {
+    id: 'CRYO_SHARD',
+    name: 'Lanzador Crio-Esquirla',
+    category: 'ÉLITE · CONGELACIÓN',
+    description: 'Cristales glaciales de cero absoluto que ralentizan enemigos un 55% durante 2.6s.',
+    damage: 96,
+    fireRateCooldown: 0.30,
+    bulletSpeed: 38,
+    cost: 760,
+    unlocked: false,
+    color: 0x7dd3fc,
+    coreColor: 0xe0f2fe,
+    glowColor: '#7dd3fc',
+    hasShellCasings: false,
+    gravityEffect: 0,
+    slowDuration: 2.6,
+  },
+  GRAV_PULSE: {
+    id: 'GRAV_PULSE',
+    name: 'Rifle Gravitón Vórtice',
+    category: 'ÉLITE · ATRACCIÓN ÁREA',
+    description: 'Singularidad gravitacional que atrae enemigos cercanos hacia el punto de impacto.',
+    damage: 145,
+    fireRateCooldown: 0.48,
+    bulletSpeed: 29,
+    cost: 980,
+    unlocked: false,
+    color: 0x8b5cf6,
+    coreColor: 0xede9fe,
+    glowColor: '#8b5cf6',
+    hasShellCasings: false,
+    gravityEffect: 0,
+    isExplosive: true,
+    gravityPullRadius: 5.8,
+  },
+  SOLAR_FLARE: {
+    id: 'SOLAR_FLARE',
+    name: 'Cañón Fénix Solar',
+    category: 'ÉLITE · INCENDIARIA',
+    description: 'Triple esfera de plasma solar que inflige quemadura continua (18 dmg/s durante 3s).',
+    damage: 88,
+    fireRateCooldown: 0.36,
+    bulletSpeed: 35,
+    cost: 1280,
+    unlocked: false,
+    color: 0xf97316,
+    coreColor: 0xfef08a,
+    glowColor: '#fb923c',
+    hasShellCasings: false,
+    gravityEffect: 0,
+    burstCount: 3,
+    burnDps: 18,
+  },
 };
 
 export const INITIAL_SUITS: SuitInfo[] = [
   // --- BÁSICOS (Accesibles desde los primeros niveles) ---
   {
     id: 'civil',
-    name: 'Ingeniero Civil',
-    role: 'Estructuras y Hormigón',
+    name: 'Santiago (Original)',
+    role: '16 años · 1.75 m · Siempre Leal',
     category: 'BASICO',
     cost: 0,
-    color: 0xf59e0b,
-    accentColor: 0x1e293b,
+    color: 0x0ea5e9,
+    accentColor: 0x15181e,
     unlocked: true,
     bonusHp: 0,
     speedMultiplier: 1.0,
@@ -315,8 +955,8 @@ export const INITIAL_SUITS: SuitInfo[] = [
     damageMultiplier: 1.0,
     extraBombs: 0,
     magnetRadius: 2.8,
-    specialAccessory: 'helmet_light',
-    perkDescription: 'Casco de obra reforzado con faro LED y blindaje equilibrado.',
+    specialAccessory: 'santiago_style',
+    perkDescription: 'Aspecto original de Santiago: cabello castaño ondulado, ojos cafés, camiseta azul, cargo negro y tenis blancos.',
   },
   {
     id: 'aprendiz',
@@ -698,6 +1338,136 @@ export const INITIAL_SUITS: SuitInfo[] = [
     specialAccessory: 'singularity_aura',
     perkDescription: '¡CUÁDRUPLE SALTO! Daño x2.85, explosiones, regen masiva y x2 Créditos.',
   },
+  {
+    id: 'cryo_sentinel',
+    name: 'Centinela Crio-Blindado',
+    role: 'Contención Sub-Cero & Escudos',
+    category: 'AVANZADA',
+    cost: 495,
+    color: 0x0284c7,
+    accentColor: 0xbae6fd,
+    unlocked: false,
+    bonusHp: 95,
+    speedMultiplier: 1.14,
+    jumpMultiplier: 1.12,
+    damageMultiplier: 1.55,
+    extraBombs: 2,
+    hpRegenRate: 3.5,
+    magnetRadius: 5.5,
+    specialAccessory: 'cyber_shield_crest',
+    perkDescription: '+95 HP, regeneración pasiva HP/Escudo, Daño x1.55 y +2 Bombas.',
+  },
+  {
+    id: 'neon_phantom',
+    name: 'Espectro Neón Fantasma',
+    role: 'Infiltración & Reflejos Dash',
+    category: 'FUTURISTA',
+    cost: 890,
+    color: 0x581c87,
+    accentColor: 0x22d3ee,
+    unlocked: false,
+    bonusHp: 75,
+    speedMultiplier: 1.35,
+    jumpMultiplier: 1.24,
+    damageMultiplier: 1.8,
+    extraBombs: 3,
+    canTripleJump: true,
+    extraDashInvuln: 0.18,
+    magnetRadius: 6.5,
+    specialAccessory: 'quantum_wings',
+    perkDescription: '+35% velocidad, Triple Salto, Daño x1.80 y +0.18s extra de invulnerabilidad en Dash.',
+  },
+  {
+    id: 'cronos_valkyrie',
+    name: 'Valquiria Cronos-X',
+    role: 'Supremacía Orbital & Vuelo Rápido',
+    category: 'APEX_SUPREMO',
+    cost: 1850,
+    color: 0xe11d48,
+    accentColor: 0xfde047,
+    unlocked: false,
+    bonusHp: 140,
+    speedMultiplier: 1.3,
+    jumpMultiplier: 1.28,
+    damageMultiplier: 2.35,
+    extraBombs: 4,
+    canTripleJump: true,
+    dashCooldownMultiplier: 0.65,
+    hpRegenRate: 5.0,
+    magnetRadius: 9.0,
+    specialAccessory: 'wings',
+    perkDescription: '+140 HP, Triple Salto, Daño x2.35, Regen 5 HP/s y -35% enfriamiento de Dash.',
+  },
+
+  // --- EXCLUSIVOS DEL CASINO (Solo mediante Ruleta de Trajes) ---
+  {
+    id: 'casino_croupier',
+    name: 'Esmoquin Táctico Croupier',
+    role: 'Exclusivo del Casino · Normal',
+    category: 'AVANZADA',
+    cost: 0,
+    color: 0x9f1239,
+    accentColor: 0xfbbf24,
+    unlocked: false,
+    bonusHp: 115,
+    speedMultiplier: 1.24,
+    jumpMultiplier: 1.16,
+    damageMultiplier: 1.65,
+    extraBombs: 2,
+    magnetRadius: 6.5,
+    coinBonusMultiplier: 1.4,
+    specialAccessory: 'visor',
+    casinoExclusive: true,
+    casinoTier: 'NORMAL',
+    perkDescription: 'Exclusivo del Casino: +115 HP, Daño x1.65, imán 6.5m y +40% Créditos.',
+  },
+  {
+    id: 'casino_highroller',
+    name: 'Armadura Diamante High-Roller',
+    role: 'Exclusivo del Casino · Premium',
+    category: 'FUTURISTA',
+    cost: 0,
+    color: 0x7c3aed,
+    accentColor: 0xfef08a,
+    unlocked: false,
+    bonusHp: 195,
+    speedMultiplier: 1.32,
+    jumpMultiplier: 1.24,
+    damageMultiplier: 2.25,
+    extraBombs: 4,
+    canTripleJump: true,
+    hpRegenRate: 5.5,
+    magnetRadius: 9.0,
+    coinBonusMultiplier: 1.8,
+    specialAccessory: 'prism_circuits',
+    casinoExclusive: true,
+    casinoTier: 'PREMIUM',
+    perkDescription: 'Premio Premium Casino: Triple Salto, Daño x2.25, Regen HP y +80% Créditos.',
+  },
+  {
+    id: 'casino_monarch',
+    name: 'Soberano Dorado del Casino Ω',
+    role: 'Exclusivo del Casino · Jackpot',
+    category: 'APEX_SUPREMO',
+    cost: 0,
+    color: 0xfacc15,
+    accentColor: 0xbe123c,
+    unlocked: false,
+    bonusHp: 280,
+    speedMultiplier: 1.4,
+    jumpMultiplier: 1.32,
+    damageMultiplier: 3.1,
+    extraBombs: 6,
+    canQuadJump: true,
+    hpRegenRate: 9.5,
+    explosiveBullets: true,
+    coinBonusMultiplier: 2.5,
+    magnetRadius: 14.0,
+    specialAccessory: 'singularity_aura',
+    casinoExclusive: true,
+    casinoTier: 'PREMIUM',
+    perkDescription: 'Jackpot Supremo Casino: 4X Salto, Daño x3.1, balas explosivas y x2.5 Créditos.',
+  },
 ];
 
 // --- 40-LEVEL CAMPAIGN GENERATOR & DEFINITIONS ---
@@ -892,260 +1662,287 @@ function buildStandardSector(sector: number): LevelConfig {
   const actIdx = Math.floor((sector - 1) / 5);
   const offsetInAct = (sector - 1) % 5; // 0..3
   const theme = ACT_THEMES[actIdx];
+  const actLore = getActLore(sector);
   const padded = sector < 10 ? `0${sector}` : `${sector}`;
 
-  const moveSpeedBase = 1.0 + sector * 0.04;
-  const enemyCount = Math.min(10, 5 + Math.floor(sector / 5));
-  const hpBonus = Math.round(sector * 24 + sector * sector * 1.35);
-  const coinBase = Math.round(16 + sector * 6);
-  const zSign = offsetInAct % 2 === 0 ? 1 : -1;
+  // Rotate 6 distinct non-Mario 360° Arena tactical formats
+  const formatCycle: ArenaFormat[] = [
+    'HACK_NODES',
+    'PURGE_SWARM',
+    'CORE_EXTRACTION',
+    'SKY_BRIDGE',
+    'REACTOR_CORE',
+    'GAUNTLET_LABYRINTH',
+  ];
+  const arenaFormat = formatCycle[(sector - 1) % formatCycle.length];
+  const arenaFormatLabel =
+    arenaFormat === 'HACK_NODES'
+      ? 'SABOTAJE DE NODOS CUÁNTICOS'
+      : arenaFormat === 'PURGE_SWARM'
+      ? 'EXTERMINIO TÁCTICO EN OLEADAS'
+      : arenaFormat === 'CORE_EXTRACTION'
+      ? 'INFILTRACIÓN AL REACTOR'
+      : arenaFormat === 'SKY_BRIDGE'
+      ? 'PUENTE AÉREO DE VELOCIDAD'
+      : arenaFormat === 'REACTOR_CORE'
+      ? 'NÚCLEO DEL REACTOR CENTRAL'
+      : 'LABERINTO TÁCTICO BLINDADO';
 
-  // Full 3D Multi-Lane Platforms (Wide X/Z decks + branching flank catwalks + moving Z/X/Y bridges)
-  const pStart: PlatformData = { x: -14, y: -1.8, z: 0, w: 12, h: 1.6, d: 9.5 };
-  const pGateDeck: PlatformData = {
-    x: -4.5,
-    y: 0.2 + (offsetInAct % 2) * 0.5,
-    z: zSign * 1.4,
-    w: 7.5,
-    h: 0.7,
-    d: 8.5,
-  };
-  const pBridgeMain: PlatformData = {
-    x: 3.5,
-    y: 1.8 + (offsetInAct % 3) * 0.4,
+  const arenaWidth = arenaFormat === 'SKY_BRIDGE' ? 46 : 42;
+  const arenaDepth = arenaFormat === 'GAUNTLET_LABYRINTH' ? 28 : 26;
+  const moveSpeedBase = 1.0 + sector * 0.035;
+  const enemyCount =
+    arenaFormat === 'PURGE_SWARM' || arenaFormat === 'SKY_BRIDGE'
+      ? Math.min(8, 5 + Math.floor(sector / 8))
+      : Math.min(9, 5 + Math.floor(sector / 6));
+  const hpBonus = Math.round(sector * 24 + sector * sector * 1.35);
+  const coinBase = Math.round(18 + sector * 6);
+  const rotSign = offsetInAct % 2 === 0 ? 1 : -1;
+
+  // Grounded 360° Citadel Deck (no cheap Mario abysses)
+  const mainDeck: PlatformData = {
+    x: 0,
+    y: -1.6,
     z: 0,
-    w: 6.2,
+    w: arenaWidth,
+    h: 1.6,
+    d: arenaDepth,
+  };
+  const floorY = topOf(mainDeck); // -0.8
+
+  // 4 Corner / Flank Elevated Balconies + Central Elevated Command Platform + Moving Tactical Lift
+  const westWing: PlatformData = {
+    x: arenaFormat === 'SKY_BRIDGE' ? -15.5 : -13.5,
+    y: floorY + 2.35,
+    z: -5.5 * rotSign,
+    w: 9.2,
     h: 0.7,
-    d: 5.8,
+    d: 7.4,
+  };
+  const eastWing: PlatformData = {
+    x: arenaFormat === 'SKY_BRIDGE' ? 15.5 : 13.5,
+    y: floorY + 2.35,
+    z: 5.5 * rotSign,
+    w: 9.2,
+    h: 0.7,
+    d: 7.4,
+  };
+  const northCitadel: PlatformData = {
+    x: 0,
+    y: floorY + 1.45,
+    z: -8.6,
+    w: 15.0,
+    h: 0.85,
+    d: 6.4,
+    color: theme.themeColor,
+  };
+  const centralOverwatch: PlatformData = {
+    x: 0,
+    y: floorY + (arenaFormat === 'SKY_BRIDGE' ? 2.6 : 3.2),
+    z: 0.5,
+    w: arenaFormat === 'SKY_BRIDGE' ? 14.5 : arenaFormat === 'REACTOR_CORE' ? 9.6 : 7.4,
+    h: 0.65,
+    d: arenaFormat === 'REACTOR_CORE' ? 8.2 : 5.8,
+    color: arenaFormat === 'REACTOR_CORE' ? theme.themeColor : 0xf59e0b,
+  };
+  const tacticalLift: PlatformData = {
+    x: rotSign * 7.8,
+    y: floorY + 1.8,
+    z: -2.2 * rotSign,
+    w: 5.6,
+    h: 0.65,
+    d: 5.2,
     isMoving: true,
-    moveRangeZ: sector % 2 === 0 ? 3.2 : 0,
-    moveRangeX: sector % 2 === 1 ? 2.6 : 0,
-    moveSpeed: moveSpeedBase,
-    baseX: 3.5,
-    baseY: 1.8 + (offsetInAct % 3) * 0.4,
-    baseZ: 0,
-  };
-  // Branching 3D Flanking Catwalk (high-reward Core + Shield route off main Z centerline)
-  const pFlankLane: PlatformData = {
-    x: 3.8,
-    y: 2.3 + (offsetInAct % 2) * 0.5,
-    z: -zSign * 6.4,
-    w: 7.5,
-    h: 0.7,
-    d: 4.4,
-    color: 0xf59e0b,
-  };
-  const pArenaPlaza: PlatformData = {
-    x: 13.0,
-    y: 1.5,
-    z: 0,
-    w: 10.5,
-    h: 0.8,
-    d: 11.5,
-  };
-  const pUpperCatwalk: PlatformData = {
-    x: 22.5,
-    y: 4.1 + (sector % 2) * 0.6,
-    z: -zSign * 1.8,
-    w: 7.5,
-    h: 0.7,
-    d: 7.5,
-  };
-  const pLiftBridge: PlatformData = {
-    x: 30.8,
-    y: 3.2,
-    z: zSign * 1.4,
-    w: 6.0,
-    h: 0.7,
-    d: 6.5,
-    isMoving: true,
-    moveRangeY: 1.6 + Math.min(1.2, sector * 0.03),
-    moveRangeZ: sector >= 8 ? 2.2 : 0,
+    moveRangeY: 1.3,
+    moveRangeZ: sector >= 6 ? 2.4 : 0,
     moveSpeed: moveSpeedBase * 0.85,
-    baseX: 30.8,
-    baseY: 3.2,
-    baseZ: zSign * 1.4,
-  };
-  const pExitPlaza: PlatformData = {
-    x: 39.5,
-    y: 2.8,
-    z: 0,
-    w: 10.0,
-    h: 1.0,
-    d: 10.0,
+    baseX: rotSign * 7.8,
+    baseY: floorY + 1.8,
+    baseZ: -2.2 * rotSign,
   };
 
   const platforms: PlatformData[] = [
-    pStart,
-    pGateDeck,
-    pBridgeMain,
-    pFlankLane,
-    pArenaPlaza,
-    pUpperCatwalk,
-    pLiftBridge,
-    pExitPlaza,
+    mainDeck,
+    westWing,
+    eastWing,
+    northCitadel,
+    centralOverwatch,
+    tacticalLift,
   ];
 
-  // Overhead Security Laser Gates (clearanceY = 1.32m -> standing 2.15m hits laser; crouching 1.12m glides underneath!)
+  // Crouchable Laser Gates guarding arena lanes and reactor approaches
   const laserGates: LaserGateData[] = [
     {
-      x: -3.2,
-      y: topOf(pGateDeck),
-      z: pGateDeck.z,
-      w: 0.5,
-      d: pGateDeck.d - 0.6,
+      x: -6.5,
+      y: floorY,
+      z: -3.2,
+      w: 0.55,
+      d: 6.2,
       clearanceY: 1.32,
       orientation: 'X',
-      pulsePhase: 0.4,
+      pulsePhase: 0.3,
     },
     {
-      x: 14.5,
-      y: topOf(pArenaPlaza),
-      z: 0,
-      w: 0.5,
-      d: pArenaPlaza.d - 1.2,
+      x: 6.5,
+      y: floorY,
+      z: 3.2,
+      w: 0.55,
+      d: 6.2,
       clearanceY: 1.32,
       orientation: 'X',
-      pulsePhase: 1.6,
+      pulsePhase: 1.5,
     },
     {
-      x: 37.0,
-      y: topOf(pExitPlaza),
-      z: 0,
-      w: 0.5,
-      d: pExitPlaza.d - 1.0,
+      x: 0,
+      y: topOf(northCitadel),
+      z: -6.2,
+      w: 9.8,
+      d: 0.55,
       clearanceY: 1.30,
-      orientation: 'X',
-      pulsePhase: 2.5,
+      orientation: 'Z',
+      pulsePhase: 2.3,
     },
   ];
-  if (sector >= 4) {
+  if (arenaFormat === 'CORE_EXTRACTION' || arenaFormat === 'GAUNTLET_LABYRINTH' || sector >= 4) {
     laserGates.push({
-      x: pFlankLane.x + 1.5,
-      y: topOf(pFlankLane),
-      z: pFlankLane.z,
-      w: 0.5,
-      d: pFlankLane.d - 0.4,
+      x: 0,
+      y: floorY,
+      z: 5.2,
+      w: 7.6,
+      d: 0.55,
       clearanceY: 1.30,
-      orientation: 'X',
+      orientation: 'Z',
       pulsePhase: 3.1,
     });
   }
 
-  // 3D Tactical Cover Barricades (crouch behind h=1.18m to shield from enemy shots, stand up to return fire!)
+  // Tactical 3D Cover Bunkers arranged in a 360° crossfire ring (expanded for Labyrinth)
   const coverBlocks: CoverBlockData[] = [
-    { x: -5.8, y: topOf(pGateDeck), z: pGateDeck.z + 1.4, w: 0.9, h: 1.18, d: 2.6 },
-    { x: 10.6, y: topOf(pArenaPlaza), z: -2.4, w: 1.0, h: 1.18, d: 3.0 },
-    { x: 12.8, y: topOf(pArenaPlaza), z: 2.6, w: 1.0, h: 1.18, d: 3.0 },
-    { x: 20.6, y: topOf(pUpperCatwalk), z: pUpperCatwalk.z, w: 0.9, h: 1.15, d: 2.8 },
+    { x: -8.6, y: floorY, z: 3.6, w: 1.2, h: 1.2, d: 3.2 },
+    { x: 8.6, y: floorY, z: -3.6, w: 1.2, h: 1.2, d: 3.2 },
+    { x: -3.4, y: floorY, z: 4.8, w: 3.2, h: 1.18, d: 1.1 },
+    { x: 3.4, y: floorY, z: -4.8, w: 3.2, h: 1.18, d: 1.1 },
+    { x: westWing.x, y: topOf(westWing), z: westWing.z, w: 2.4, h: 1.12, d: 1.0 },
+    { x: eastWing.x, y: topOf(eastWing), z: eastWing.z, w: 2.4, h: 1.12, d: 1.0 },
   ];
+  if (arenaFormat === 'GAUNTLET_LABYRINTH') {
+    coverBlocks.push(
+      { x: -13.5, y: floorY, z: -1.5, w: 1.2, h: 1.35, d: 4.0 },
+      { x: 13.5, y: floorY, z: 1.5, w: 1.2, h: 1.35, d: 4.0 },
+      { x: 0, y: floorY, z: -1.2, w: 3.8, h: 1.25, d: 1.1 }
+    );
+  }
 
-  // Volatile Plasma Barrels positioned near enemy squads
+  // Volatile Plasma & Cryo Barrels near flank intersections
   const barrels: ExplosiveBarrelData[] = [
-    { id: 1, x: -2.0, y: topOf(pGateDeck), z: pGateDeck.z - 1.5 },
-    { id: 2, x: 13.8, y: topOf(pArenaPlaza), z: -2.0 },
-    { id: 3, x: 15.6, y: topOf(pArenaPlaza), z: 2.5 },
-    { id: 4, x: 23.8, y: topOf(pUpperCatwalk), z: pUpperCatwalk.z + 1.4 },
+    { id: 1, x: -10.5, y: floorY, z: -1.8, kind: 'PLASMA' },
+    { id: 2, x: 10.5, y: floorY, z: 1.8, kind: 'CRYO' },
+    { id: 3, x: -2.2, y: floorY, z: -2.5, kind: 'PLASMA' },
+    { id: 4, x: 2.4, y: floorY, z: 2.5, kind: 'CRYO' },
   ];
 
-  // Anti-Gravity Jump Pads for vertical 3D shortcuts
+  // Anti-Gravity Jump Pads for effortless vertical mobility to upper tiers
   const jumpPads: JumpPadData[] = [
-    { x: -10.2, y: topOf(pStart), z: -zSign * 2.5, boostY: 14.5 },
-    { x: 16.4, y: topOf(pArenaPlaza), z: -zSign * 2.2, boostY: 15.8 },
+    { x: -16.8, y: floorY, z: 6.5, boostY: 15.2 },
+    { x: 16.8, y: floorY, z: -6.5, boostY: 15.2 },
+    { x: 0, y: floorY, z: 8.4, boostY: 15.8 },
+    { x: -9.5, y: floorY, z: -8.4, boostY: 14.5 },
   ];
 
-  // 3D Patrolling Enemies across X and Z depths
+  // Tactical Bi-Directional Arena Teleporters
+  const teleporters: ArenaTeleporterData[] = [
+    {
+      id: 'TP_W',
+      x: -17.5,
+      y: floorY,
+      z: -8.5,
+      targetX: 16.5,
+      targetY: floorY + 0.5,
+      targetZ: 8.0,
+      color: theme.themeColor,
+    },
+    {
+      id: 'TP_E',
+      x: 17.5,
+      y: floorY,
+      z: 8.5,
+      targetX: -16.5,
+      targetY: floorY + 0.5,
+      targetZ: -8.0,
+      color: 0xd946ef,
+    },
+  ];
+
+  // Regenerative Nano-Med Field Zone
+  const healingZones: HealingZoneData[] = [
+    {
+      x: arenaFormat === 'REACTOR_CORE' ? 0 : rotSign * 11.5,
+      y: floorY,
+      z: arenaFormat === 'REACTOR_CORE' ? 6.2 : -6.8 * rotSign,
+      radius: 2.6,
+      healPerSec: 12,
+      shieldPerSec: 8,
+    },
+  ];
+
+  // Breakable Tactical Supply Crates (yield coins / HP / powerups)
+  const supplyCrates: SupplyCrateData[] = [
+    { id: 1, x: -14.8, y: floorY, z: 2.2, hp: 45, rewardKind: 'COINS' },
+    { id: 2, x: 14.8, y: floorY, z: -2.2, hp: 45, rewardKind: 'POWERUP' },
+    { id: 3, x: 0, y: floorY, z: 9.2, hp: 45, rewardKind: 'HP' },
+  ];
+
+  // High-Speed Impulse Strips across the Deck / Sky-Bridge
+  const speedPads: SpeedPadData[] = [
+    { x: -5.5, y: floorY, z: 0.4, dirX: 1, dirZ: 0, boostSpeed: 18 },
+    { x: 5.5, y: floorY, z: -0.4, dirX: -1, dirZ: 0, boostSpeed: 18 },
+  ];
+
+  // Arena Mode-Specific Tactical Nodes / Security Keys
+  const nodeCount = sector >= 12 ? 4 : 3;
+  let arenaNodes: ArenaNodeConfig[] | undefined;
+  let objectiveText = '';
+
+  if (arenaFormat === 'HACK_NODES' || arenaFormat === 'REACTOR_CORE') {
+    const allNodes: ArenaNodeConfig[] = [
+      { id: 'N1', x: westWing.x, y: topOf(westWing), z: westWing.z - 1.8, kind: 'NODE', label: 'Nodo Oeste', hp: 140 + sector * 6 },
+      { id: 'N2', x: eastWing.x, y: topOf(eastWing), z: eastWing.z + 1.8, kind: 'NODE', label: 'Nodo Este', hp: 140 + sector * 6 },
+      { id: 'N3', x: 0, y: topOf(centralOverwatch), z: centralOverwatch.z, kind: 'NODE', label: arenaFormat === 'REACTOR_CORE' ? 'Núcleo Reactor' : 'Núcleo Central', hp: 160 + sector * 7 },
+      { id: 'N4', x: 12.2, y: floorY, z: -7.6, kind: 'NODE', label: 'Relé Norte', hp: 140 + sector * 6 },
+    ];
+    arenaNodes = allNodes.slice(0, nodeCount);
+    objectiveText =
+      arenaFormat === 'REACTOR_CORE'
+        ? `Sobrecarga los ${arenaNodes.length} Nodos del Reactor Central usando los campos curativos y activa el Portal.`
+        : `Destruye o hackea los ${arenaNodes.length} Nodos Cuánticos de la arena y extrae por el Portal Norte.`;
+  } else if (arenaFormat === 'CORE_EXTRACTION' || arenaFormat === 'GAUNTLET_LABYRINTH') {
+    arenaNodes = [
+      { id: 'K1', x: westWing.x, y: topOf(westWing), z: westWing.z, kind: 'KEY', label: 'Llave Alfa' },
+      { id: 'K2', x: eastWing.x, y: topOf(eastWing), z: eastWing.z, kind: 'KEY', label: 'Llave Beta' },
+      { id: 'K3', x: 0, y: topOf(centralOverwatch), z: centralOverwatch.z, kind: 'KEY', label: 'Llave del Reactor' },
+    ];
+    objectiveText =
+      arenaFormat === 'GAUNTLET_LABYRINTH'
+        ? 'Navega el laberinto blindado con los teletransportadores, recoge las 3 Llaves y escapa por el Portal.'
+        : 'Cruza las barreras láser agachado, recupera las 3 Llaves de Seguridad y activa el Portal del Reactor.';
+  } else {
+    objectiveText =
+      arenaFormat === 'SKY_BRIDGE'
+        ? 'Domina el Puente Aéreo con las placas de impulso y derrota las 2 oleadas enemigas para abrir el Portal.'
+        : 'Sobrevive al bloqueo de la arena: elimina ambas oleadas de refuerzos para liberar el Portal Norte.';
+  }
+
+  // 360° Arena Enemy Patrol Anchors around the whole battlefield
   const enemyAnchors = [
-    {
-      x: -4.2,
-      y: topOf(pGateDeck),
-      z: pGateDeck.z - 1.2,
-      minX: -7.2,
-      maxX: -1.5,
-      minZ: pGateDeck.z - 3.2,
-      maxZ: pGateDeck.z + 3.2,
-    },
-    {
-      x: 12.2,
-      y: topOf(pArenaPlaza),
-      z: -3.0,
-      minX: 9.0,
-      maxX: 17.2,
-      minZ: -4.6,
-      maxZ: 0.5,
-    },
-    {
-      x: 15.0,
-      y: topOf(pArenaPlaza),
-      z: 3.0,
-      minX: 9.2,
-      maxX: 17.2,
-      minZ: -0.5,
-      maxZ: 4.6,
-    },
-    {
-      x: pFlankLane.x,
-      y: topOf(pFlankLane),
-      z: pFlankLane.z,
-      minX: pFlankLane.x - 2.6,
-      maxX: pFlankLane.x + 2.6,
-      minZ: pFlankLane.z - 1.3,
-      maxZ: pFlankLane.z + 1.3,
-    },
-    {
-      x: pUpperCatwalk.x,
-      y: topOf(pUpperCatwalk),
-      z: pUpperCatwalk.z,
-      minX: pUpperCatwalk.x - 2.8,
-      maxX: pUpperCatwalk.x + 2.8,
-      minZ: pUpperCatwalk.z - 2.6,
-      maxZ: pUpperCatwalk.z + 2.6,
-    },
-    {
-      x: 38.6,
-      y: topOf(pExitPlaza),
-      z: -2.4,
-      minX: 35.5,
-      maxX: 41.2,
-      minZ: -3.8,
-      maxZ: 3.8,
-    },
-    {
-      x: 3.5,
-      y: topOf(pBridgeMain) + 1.4,
-      z: 0,
-      minX: 1.0,
-      maxX: 6.2,
-      minZ: -3.2,
-      maxZ: 3.2,
-    },
-    {
-      x: 30.8,
-      y: topOf(pLiftBridge) + 1.4,
-      z: pLiftBridge.z,
-      minX: 28.4,
-      maxX: 33.2,
-      minZ: pLiftBridge.z - 2.4,
-      maxZ: pLiftBridge.z + 2.4,
-    },
-    {
-      x: 13.0,
-      y: topOf(pArenaPlaza) + 1.6,
-      z: 0,
-      minX: 9.0,
-      maxX: 17.0,
-      minZ: -4.2,
-      maxZ: 4.2,
-    },
-    {
-      x: 23.0,
-      y: topOf(pUpperCatwalk) + 1.5,
-      z: pUpperCatwalk.z + 1.0,
-      minX: 19.6,
-      maxX: 25.5,
-      minZ: pUpperCatwalk.z - 2.4,
-      maxZ: pUpperCatwalk.z + 2.4,
-    },
+    { x: -11, y: floorY, z: -3.5, minX: -17, maxX: -4, minZ: -9.5, maxZ: 2.5 },
+    { x: 11, y: floorY, z: 3.5, minX: 4, maxX: 17, minZ: -2.5, maxZ: 9.5 },
+    { x: 0, y: topOf(northCitadel), z: -8.6, minX: -6.2, maxX: 6.2, minZ: -11.0, maxZ: -6.4 },
+    { x: westWing.x, y: topOf(westWing), z: westWing.z, minX: westWing.x - 3.6, maxX: westWing.x + 3.6, minZ: westWing.z - 2.6, maxZ: westWing.z + 2.6 },
+    { x: eastWing.x, y: topOf(eastWing), z: eastWing.z, minX: eastWing.x - 3.6, maxX: eastWing.x + 3.6, minZ: eastWing.z - 2.6, maxZ: eastWing.z + 2.6 },
+    { x: 4.5, y: floorY + 1.4, z: -2.0, minX: -6.5, maxX: 12.0, minZ: -8.5, maxZ: 7.5 },
+    { x: -4.5, y: floorY + 1.4, z: 2.0, minX: -12.0, maxX: 6.5, minZ: -7.5, maxZ: 8.5 },
+    { x: 0, y: topOf(centralOverwatch) + 1.1, z: 0.5, minX: -4.5, maxX: 4.5, minZ: -3.0, maxZ: 3.5 },
+    { x: 14.0, y: floorY, z: -6.5, minX: 6.0, maxX: 18.0, minZ: -10.5, maxZ: -1.0 },
   ];
 
   const enemies: LevelConfig['enemies'] = [];
@@ -1155,7 +1952,7 @@ function buildStandardSector(sector: number): LevelConfig {
     enemies.push({
       type,
       x: a.x,
-      y: type === 'DRONE' ? Math.max(a.y + 0.8, a.y) : a.y,
+      y: type === 'DRONE' ? Math.max(a.y + 0.9, a.y) : a.y,
       z: a.z,
       patrolMinX: a.minX,
       patrolMaxX: a.maxX,
@@ -1166,47 +1963,66 @@ function buildStandardSector(sector: number): LevelConfig {
   }
 
   const coins: LevelConfig['coins'] = [
-    { x: -11.0, y: topOf(pStart) + 0.9, z: 2.2, type: 'BIT', value: coinBase },
-    { x: -3.2, y: topOf(pGateDeck) + 0.65, z: pGateDeck.z, type: 'GEAR', value: Math.round(coinBase * 1.8) },
-    { x: pFlankLane.x, y: topOf(pFlankLane) + 1.0, z: pFlankLane.z, type: 'CORE', value: Math.round(coinBase * 3.8) },
-    { x: 14.5, y: topOf(pArenaPlaza) + 0.65, z: 0, type: 'GEAR', value: Math.round(coinBase * 2.0) },
-    { x: 14.0, y: topOf(pArenaPlaza) + 1.0, z: 3.4, type: 'BIT', value: coinBase },
-    { x: 22.8, y: topOf(pUpperCatwalk) + 1.0, z: pUpperCatwalk.z, type: 'CORE', value: Math.round(coinBase * 3.5) },
-    { x: 30.8, y: topOf(pLiftBridge) + 1.8, z: pLiftBridge.z, type: 'GEAR', value: Math.round(coinBase * 2.0) },
-    { x: 37.0, y: topOf(pExitPlaza) + 0.65, z: 0, type: 'CORE', value: Math.round(coinBase * 4.0) },
+    { x: -12.0, y: floorY + 0.9, z: 4.2, type: 'BIT', value: coinBase },
+    { x: 12.0, y: floorY + 0.9, z: -4.2, type: 'BIT', value: coinBase },
+    { x: westWing.x, y: topOf(westWing) + 1.0, z: westWing.z, type: 'GEAR', value: Math.round(coinBase * 2.0) },
+    { x: eastWing.x, y: topOf(eastWing) + 1.0, z: eastWing.z, type: 'GEAR', value: Math.round(coinBase * 2.0) },
+    { x: 0, y: topOf(centralOverwatch) + 1.1, z: centralOverwatch.z, type: 'CORE', value: Math.round(coinBase * 3.8) },
+    { x: 0, y: topOf(northCitadel) + 1.0, z: -7.0, type: 'GEAR', value: Math.round(coinBase * 2.2) },
+    { x: -6.5, y: floorY + 0.7, z: -3.2, type: 'GEAR', value: Math.round(coinBase * 1.8) },
+    { x: 6.5, y: floorY + 0.7, z: 3.2, type: 'CORE', value: Math.round(coinBase * 3.2) },
   ];
+
+  const threatSummary = `${enemyCount} centinelas + ${arenaFormat === 'PURGE_SWARM' || arenaFormat === 'SKY_BRIDGE' ? 'refuerzos oleada 2' : theme.subtitles[offsetInAct]}`;
 
   return {
     sector,
     title: `SECTOR ${padded}: ${theme.sectorTitles[offsetInAct]}`,
-    subtitle: theme.subtitles[offsetInAct],
-    objectiveText: 'Combate en 3D, agáchate bajo los láseres de seguridad y alcanza la Terminal Cuántica.',
+    subtitle: `${arenaFormatLabel} · ${theme.subtitles[offsetInAct]}`,
+    objectiveText,
+    arenaFormat,
+    arenaFormatLabel,
+    actNumber: actIdx + 1,
+    actName: theme.name,
+    loreBrief: `${actLore.biomeStory} ${actLore.allyWhisper}`,
+    threatSummary,
+    arenaWidth,
+    arenaDepth,
+    arenaNodes,
+    reinforcementWaves: arenaFormat === 'PURGE_SWARM' || arenaFormat === 'SKY_BRIDGE' ? 2 : 1,
     themeColor: theme.themeColor,
     skyColor: theme.skyColor,
-    fogDensity: 0.016 + Math.min(0.005, sector * 0.00012),
-    terminalX: 41.8,
-    terminalY: topOf(pExitPlaza),
-    terminalZ: 0,
+    fogDensity: 0.015 + Math.min(0.004, sector * 0.0001),
+    terminalX: 0,
+    terminalY: topOf(northCitadel),
+    terminalZ: -10.2,
     platforms,
     laserGates,
     coverBlocks,
     barrels,
     jumpPads,
+    teleporters,
+    healingZones,
+    supplyCrates,
+    speedPads,
     enemies,
     coins,
     healthPacks: [
-      { x: 11.2, y: topOf(pArenaPlaza) + 0.75, z: -3.6, healAmount: 45 + Math.floor(sector * 1.5) },
-      { x: 36.2, y: topOf(pExitPlaza) + 0.75, z: 3.2, healAmount: 55 + Math.floor(sector * 1.5) },
+      { x: -16.5, y: floorY + 0.8, z: -8.2, healAmount: 48 + Math.floor(sector * 1.5) },
+      { x: 16.5, y: floorY + 0.8, z: 8.2, healAmount: 55 + Math.floor(sector * 1.5) },
     ],
     shieldPacks: [
-      { x: pFlankLane.x + 2.2, y: topOf(pFlankLane) + 0.75, z: pFlankLane.z, shieldAmount: 45 },
-      { x: 24.4, y: topOf(pUpperCatwalk) + 0.75, z: pUpperCatwalk.z - 2.0, shieldAmount: 50 },
+      { x: westWing.x + 2.5, y: topOf(westWing) + 0.8, z: westWing.z, shieldAmount: 45 },
+      { x: eastWing.x - 2.5, y: topOf(eastWing) + 0.8, z: eastWing.z, shieldAmount: 50 },
     ],
   };
 }
 
 function buildBossOrMinibossSector(sector: number): LevelConfig {
   const padded = sector < 10 ? `0${sector}` : `${sector}`;
+  const actIdx = Math.floor((sector - 1) / 5);
+  const theme = ACT_THEMES[actIdx];
+  const actLore = getActLore(sector);
   const isFinal = sector === 40;
   const isMajorBoss = sector % 10 === 0; // 10, 20, 30, 40
 
@@ -1307,20 +2123,22 @@ function buildBossOrMinibossSector(sector: number): LevelConfig {
 
   const cfg = arenaConfigs[sector];
   const rewardCore = Math.round(120 + sector * 12);
+  const arenaWidth = isFinal ? 50 : 46;
+  const arenaDepth = isFinal ? 26 : 24;
 
-  // Full 3D Colosseum Floor + 4 Elevated Corner Catwalks
+  // Full 360° Colosseum Floor + 4 Elevated Corner Catwalks
   const mainFloor: PlatformData = {
-    x: 2,
-    y: -1.8,
+    x: 0,
+    y: -1.6,
     z: 0,
-    w: isFinal ? 52 : 46,
+    w: arenaWidth,
     h: 1.6,
-    d: isFinal ? 20 : 18,
+    d: arenaDepth,
   };
-  const catwalkNW: PlatformData = { x: -10, y: 2.3, z: -5.8, w: 8, h: 0.7, d: 4.8 };
-  const catwalkSW: PlatformData = { x: -10, y: 2.3, z: 5.8, w: 8, h: 0.7, d: 4.8 };
-  const catwalkNE: PlatformData = { x: 11, y: 2.3, z: -5.8, w: 8, h: 0.7, d: 4.8 };
-  const catwalkSE: PlatformData = { x: 11, y: 2.3, z: 5.8, w: 8, h: 0.7, d: 4.8 };
+  const catwalkNW: PlatformData = { x: -12, y: 2.3, z: -6.8, w: 8.5, h: 0.7, d: 5.2 };
+  const catwalkSW: PlatformData = { x: -12, y: 2.3, z: 6.8, w: 8.5, h: 0.7, d: 5.2 };
+  const catwalkNE: PlatformData = { x: 12, y: 2.3, z: -6.8, w: 8.5, h: 0.7, d: 5.2 };
+  const catwalkSE: PlatformData = { x: 12, y: 2.3, z: 6.8, w: 8.5, h: 0.7, d: 5.2 };
 
   const floorY = topOf(mainFloor);
 
@@ -1329,60 +2147,83 @@ function buildBossOrMinibossSector(sector: number): LevelConfig {
     title: cfg ? cfg.title : `SECTOR ${padded}: ARENA DE COMBATE 3D`,
     subtitle: cfg ? cfg.subtitle : 'Combate Especial',
     objectiveText: cfg ? cfg.objectiveText : 'Derrota al enemigo principal.',
+    arenaFormat: 'BOSS_COLISEUM',
+    arenaFormatLabel: isMajorBoss ? 'COLISEO DE JEFE DE ACTO' : 'COLISEO DE MINI-JEFE',
+    actNumber: actIdx + 1,
+    actName: theme.name,
+    loreBrief: `${actLore.biomeStory} ${actLore.architectTaunt}`,
+    threatSummary: cfg.bossName,
+    arenaWidth,
+    arenaDepth,
     themeColor: cfg.themeColor,
     skyColor: cfg.skyColor,
     fogDensity: 0.015,
-    terminalX: 21,
+    terminalX: 0,
     terminalY: floorY,
-    terminalZ: 0,
+    terminalZ: -arenaDepth / 2 + 2.4,
     platforms: [mainFloor, catwalkNW, catwalkSW, catwalkNE, catwalkSE],
     coverBlocks: [
-      { x: -4.5, y: floorY, z: -3.2, w: 1.1, h: 1.22, d: 3.2 },
-      { x: -4.5, y: floorY, z: 3.2, w: 1.1, h: 1.22, d: 3.2 },
-      { x: 4.5, y: floorY, z: -3.4, w: 1.1, h: 1.22, d: 3.2 },
-      { x: 4.5, y: floorY, z: 3.4, w: 1.1, h: 1.22, d: 3.2 },
+      { x: -6.0, y: floorY, z: -3.4, w: 1.2, h: 1.22, d: 3.4 },
+      { x: -6.0, y: floorY, z: 3.4, w: 1.2, h: 1.22, d: 3.4 },
+      { x: 6.0, y: floorY, z: -3.4, w: 1.2, h: 1.22, d: 3.4 },
+      { x: 6.0, y: floorY, z: 3.4, w: 1.2, h: 1.22, d: 3.4 },
     ],
     laserGates: [
-      { x: -1.5, y: floorY, z: -6.2, w: 0.5, d: 4.2, clearanceY: 1.32, orientation: 'X', pulsePhase: 0.2 },
-      { x: -1.5, y: floorY, z: 6.2, w: 0.5, d: 4.2, clearanceY: 1.32, orientation: 'X', pulsePhase: 1.8 },
+      { x: -2.0, y: floorY, z: -7.2, w: 0.5, d: 4.5, clearanceY: 1.32, orientation: 'X', pulsePhase: 0.2 },
+      { x: 2.0, y: floorY, z: 7.2, w: 0.5, d: 4.5, clearanceY: 1.32, orientation: 'X', pulsePhase: 1.8 },
     ],
     barrels: [
-      { id: 1, x: 2.0, y: floorY, z: -5.2 },
-      { id: 2, x: 2.0, y: floorY, z: 5.2 },
-      { id: 3, x: 14.0, y: floorY, z: 0 },
+      { id: 1, x: 0, y: floorY, z: -5.4, kind: 'PLASMA' },
+      { id: 2, x: 0, y: floorY, z: 5.4, kind: 'CRYO' },
+      { id: 3, x: 14.0, y: floorY, z: 0, kind: 'PLASMA' },
     ],
     jumpPads: [
-      { x: -15.5, y: floorY, z: 0, boostY: 15.8 },
-      { x: 16.5, y: floorY, z: -4.5, boostY: 15.8 },
+      { x: -17.5, y: floorY, z: 0, boostY: 15.8 },
+      { x: 17.5, y: floorY, z: 0, boostY: 15.8 },
+    ],
+    teleporters: [
+      { id: 'TP_B1', x: -18.5, y: floorY, z: -8.5, targetX: 18.5, targetY: floorY + 0.5, targetZ: 8.5, color: cfg.themeColor },
+      { id: 'TP_B2', x: 18.5, y: floorY, z: 8.5, targetX: -18.5, targetY: floorY + 0.5, targetZ: -8.5, color: 0x00f0ff },
+    ],
+    healingZones: [
+      { x: -16.0, y: floorY, z: 0, radius: 2.5, healPerSec: 10, shieldPerSec: 8 },
+    ],
+    supplyCrates: [
+      { id: 1, x: -9.5, y: floorY, z: 7.5, hp: 50, rewardKind: 'HP' },
+      { id: 2, x: 9.5, y: floorY, z: -7.5, hp: 50, rewardKind: 'POWERUP' },
+    ],
+    speedPads: [
+      { x: -3.5, y: floorY, z: 8.5, dirX: 1, dirZ: 0, boostSpeed: 18 },
+      { x: 3.5, y: floorY, z: -8.5, dirX: -1, dirZ: 0, boostSpeed: 18 },
     ],
     enemies: [
       {
         type: isMajorBoss ? 'BOSS' : 'MINIBOSS',
         bossKey: cfg.bossKey,
         name: cfg.bossName,
-        x: 9,
+        x: 6,
         y: floorY,
         z: 0,
-        patrolMinX: -1,
-        patrolMaxX: 16,
-        patrolMinZ: -5.2,
-        patrolMaxZ: 5.2,
+        patrolMinX: -8,
+        patrolMaxX: 14,
+        patrolMinZ: -6.5,
+        patrolMaxZ: 6.5,
         hpBonus: cfg.hpBonus,
       },
     ],
     coins: [
-      { x: -10, y: topOf(catwalkNW) + 1.0, z: -5.8, type: 'CORE', value: rewardCore },
-      { x: -10, y: topOf(catwalkSW) + 1.0, z: 5.8, type: 'CORE', value: rewardCore },
-      { x: 11, y: topOf(catwalkNE) + 1.0, z: -5.8, type: 'CORE', value: Math.round(rewardCore * 1.4) },
-      { x: 11, y: topOf(catwalkSE) + 1.0, z: 5.8, type: 'CORE', value: Math.round(rewardCore * 1.4) },
+      { x: -12, y: topOf(catwalkNW) + 1.0, z: -6.8, type: 'CORE', value: rewardCore },
+      { x: -12, y: topOf(catwalkSW) + 1.0, z: 6.8, type: 'CORE', value: rewardCore },
+      { x: 12, y: topOf(catwalkNE) + 1.0, z: -6.8, type: 'CORE', value: Math.round(rewardCore * 1.4) },
+      { x: 12, y: topOf(catwalkSE) + 1.0, z: 6.8, type: 'CORE', value: Math.round(rewardCore * 1.4) },
     ],
     healthPacks: [
-      { x: -10, y: topOf(catwalkNW) + 0.8, z: -5.8, healAmount: 75 + sector },
-      { x: 11, y: topOf(catwalkSE) + 0.8, z: 5.8, healAmount: 75 + sector },
+      { x: -12, y: topOf(catwalkNW) + 0.8, z: -6.8, healAmount: 75 + sector },
+      { x: 12, y: topOf(catwalkSE) + 0.8, z: 6.8, healAmount: 75 + sector },
     ],
     shieldPacks: [
-      { x: -10, y: topOf(catwalkSW) + 0.8, z: 5.8, shieldAmount: 60 },
-      { x: 11, y: topOf(catwalkNE) + 0.8, z: -5.8, shieldAmount: 60 },
+      { x: -12, y: topOf(catwalkSW) + 0.8, z: 6.8, shieldAmount: 60 },
+      { x: 12, y: topOf(catwalkNE) + 0.8, z: -6.8, shieldAmount: 60 },
     ],
   };
 }

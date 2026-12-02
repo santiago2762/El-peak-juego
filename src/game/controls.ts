@@ -2,9 +2,58 @@
  * Customizable Keyboard Control Bindings, Presets & Persistence
  */
 
-import { ControlAction, ControlBindings } from './types';
+import { ControlAction, ControlBindings, TouchControlsSettings } from './types';
 
 const STORAGE_KEY = 'engineer_cyber_controls_v1';
+const TOUCH_STORAGE_KEY = 'engineer_cyber_touch_controls_v1';
+
+export const DEFAULT_TOUCH_SETTINGS: TouchControlsSettings = {
+  mode: 'AUTO',
+  movementStyle: 'JOYSTICK',
+  scale: 'IPAD',
+  opacity: 0.9,
+};
+
+export function detectTouchCapableDevice(): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const isAppleTouchTablet =
+    /iPad|iPhone|iPod|Android|Tablet/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const hasCoarsePointer =
+    typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  return isAppleTouchTablet || hasCoarsePointer || navigator.maxTouchPoints > 0;
+}
+
+export function isTouchControlsVisible(settings: TouchControlsSettings): boolean {
+  if (settings.mode === 'ON') return true;
+  if (settings.mode === 'OFF') return false;
+  return detectTouchCapableDevice();
+}
+
+export function loadTouchControlsSettings(): TouchControlsSettings {
+  try {
+    const raw = localStorage.getItem(TOUCH_STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_TOUCH_SETTINGS };
+    const parsed = JSON.parse(raw) as Partial<TouchControlsSettings>;
+    return {
+      mode: parsed.mode === 'ON' || parsed.mode === 'OFF' || parsed.mode === 'AUTO' ? parsed.mode : 'AUTO',
+      movementStyle: parsed.movementStyle === 'DPAD' || parsed.movementStyle === 'JOYSTICK' ? parsed.movementStyle : 'JOYSTICK',
+      scale: parsed.scale === 'COMPACT' || parsed.scale === 'IPAD' || parsed.scale === 'LARGE' ? parsed.scale : 'IPAD',
+      opacity: typeof parsed.opacity === 'number' ? Math.max(0.55, Math.min(1, parsed.opacity)) : 0.9,
+    };
+  } catch {
+    return { ...DEFAULT_TOUCH_SETTINGS };
+  }
+}
+
+export function saveTouchControlsSettings(settings: TouchControlsSettings): void {
+  try {
+    localStorage.setItem(TOUCH_STORAGE_KEY, JSON.stringify(settings));
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export const DEFAULT_CONTROLS: ControlBindings = {
   moveLeft: 'KeyA',
@@ -16,6 +65,7 @@ export const DEFAULT_CONTROLS: ControlBindings = {
   shoot: 'KeyX',
   bomb: 'KeyG',
   cycleWeapon: 'KeyQ',
+  reload: 'KeyF',
   interact: 'KeyE',
 };
 
@@ -28,13 +78,13 @@ export const CONTROL_PRESETS: Array<{
   {
     id: 'wasd',
     name: 'Estándar WASD',
-    description: 'WASD para moverse en 3D, C agacharse, Espacio saltar, X disparar, G bomba, Q arma, E interactuar.',
+    description: 'WASD para moverse en 3D, C agacharse, Espacio saltar, X disparar, F recargar, G bomba, Q arma, E interactuar.',
     bindings: { ...DEFAULT_CONTROLS },
   },
   {
     id: 'arrows',
     name: 'Flechas + Z / X',
-    description: 'Flechas para moverse en 3D, C agacharse, Z saltar, X disparar, V bomba, B arma, E interactuar.',
+    description: 'Flechas para moverse en 3D, C agacharse, Z saltar, X disparar, F recargar, V bomba, B arma, E interactuar.',
     bindings: {
       moveLeft: 'ArrowLeft',
       moveRight: 'ArrowRight',
@@ -45,13 +95,14 @@ export const CONTROL_PRESETS: Array<{
       shoot: 'KeyX',
       bomb: 'KeyV',
       cycleWeapon: 'KeyB',
+      reload: 'KeyF',
       interact: 'KeyE',
     },
   },
   {
     id: 'righthand',
     name: 'Táctico J / K / L',
-    description: 'WASD movimiento 3D, C agacharse, J disparar, K saltar, L bomba, U cambiar arma, E interactuar.',
+    description: 'WASD movimiento 3D, C agacharse, J disparar, F recargar, K saltar, L bomba, U cambiar arma, E interactuar.',
     bindings: {
       moveLeft: 'KeyA',
       moveRight: 'KeyD',
@@ -62,6 +113,7 @@ export const CONTROL_PRESETS: Array<{
       shoot: 'KeyJ',
       bomb: 'KeyL',
       cycleWeapon: 'KeyU',
+      reload: 'KeyF',
       interact: 'KeyE',
     },
   },
@@ -81,6 +133,7 @@ export const CONTROL_ACTION_META: Array<{
   { action: 'shoot', label: 'Disparar Arma', hint: 'Fuego estándar o continuo en combate' },
   { action: 'bomb', label: 'Bomba Cuántica EMP', hint: 'Lanza explosivo de área' },
   { action: 'cycleWeapon', label: 'Cambiar Arma', hint: 'Alterna entre las armas desbloqueadas' },
+  { action: 'reload', label: 'Recargar Arma / Ventilar', hint: 'Expulsa la celda térmica e inserta nueva carga de plasma' },
   { action: 'interact', label: 'Interactuar / Tienda', hint: 'Hablar con NPCs, Portal o abrir Armería' },
 ];
 
