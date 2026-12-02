@@ -177,11 +177,11 @@ El juego incluye detección automática de pantallas táctiles (`AUTO`, `ON`, `O
 
 ```text
 ├── public/
-│   ├── assets/
-│   │   ├── aistudio/
-│   │   │   └── IMG_0554_5a2f0dfb.png    # Retrato oficial de Santiago
-│   │   ├── plaza-orbital.png            # Vista 3D de la Plaza Orbital
-│   │   └── arena-jefe.png               # Escena de combate contra Jefe Titán
+│   └── assets/
+│       ├── aistudio/
+│       │   └── IMG_0554_5a2f0dfb.png    # Retrato oficial de Santiago
+│       ├── plaza-orbital.png            # Vista 3D de la Plaza Orbital
+│       └── arena-jefe.png               # Escena de combate contra Jefe Titán
 ├── src/
 │   ├── audio/
 │   │   └── soundManager.ts          # Sintetizador Web Audio API y gestor de voces
