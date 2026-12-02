@@ -13,7 +13,7 @@
 
 <br>
 
-<img src="public/assets/aistudio/IMG_0554_5a2f0dfb.png" alt="Santiago - Vanguardia Cyber: Protocolo Apex" width="840" />
+<img src="Hoja%20de%20personaje%20de%20Santiago.png" alt="Hoja de personaje de Santiago - Vanguardia Cyber: Protocolo Apex" width="840" />
 
 <br>
 
@@ -21,12 +21,12 @@
   <tr>
     <td align="center" width="50%">
       <img src="https://img.shields.io/badge/PLAZA%20ORBITAL-HUB%203D%20%7C%20CASINO%20%7C%20DEPORTES-0ea5e9?style=for-the-badge" alt="Plaza Orbital 3D" /><br><br>
-      <img src="public/assets/plaza-orbital.png" alt="Plaza Orbital 3D Cyberpunk" width="380" /><br>
+      <img src="plaza-orbital.png" alt="Plaza Orbital 3D Cyberpunk" width="380" /><br>
       <sub><b>Exploración 3D, Pista RC, Hoverbike, Fútbol y Básquet</b></sub>
     </td>
     <td align="center" width="50%">
       <img src="https://img.shields.io/badge/SECTOR%2040-CRONOS%20TITAN%20PM%20%7C%206%20CAP%C3%8DTULOS-f43f5e?style=for-the-badge" alt="Combate y Modo Historia" /><br><br>
-      <img src="public/assets/arena-jefe.png" alt="Combate en Arena 3D contra Titán" width="380" /><br>
+      <img src="arena-jefe.png" alt="Combate en Arena 3D contra Titán" width="380" /><br>
       <sub><b>40 Sectores, 8 Jefes y Escape de APEX-40</b></sub>
     </td>
   </tr>
@@ -176,12 +176,12 @@ El juego incluye detección automática de pantallas táctiles (`AUTO`, `ON`, `O
 ## 📂 Estructura del Proyecto
 
 ```text
+├── Hoja de personaje de Santiago.png # Hoja de personaje en la raíz del repo
+├── plaza-orbital.png                # Vista 3D de la Plaza Orbital
+├── arena-jefe.png                   # Escena de combate contra Jefe Titán
 ├── public/
-│   └── assets/
-│       ├── aistudio/
-│       │   └── IMG_0554_5a2f0dfb.png    # Retrato oficial de Santiago
-│       ├── plaza-orbital.png            # Vista 3D de la Plaza Orbital
-│       └── arena-jefe.png               # Escena de combate contra Jefe Titán
+│   └── assets/aistudio/
+│       └── IMG_0554_5a2f0dfb.png    # Retrato oficial de Santiago
 ├── src/
 │   ├── audio/
 │   │   └── soundManager.ts          # Sintetizador Web Audio API y gestor de voces
