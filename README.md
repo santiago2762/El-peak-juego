@@ -102,3 +102,6 @@ Acción táctica 3D cyberpunk desarrollada con **React 19**, **Three.js**, **Typ
 | **Recargar** | `F` | Botón de Recarga |
 | **Cambiar Arma** | `Q` | Botón de Cambio de Arma |
 | **Interactuar (Plaza)** | `E` | Botón Contextual de Acción |
+
+
+link del juego final: https://heroic-donut-64f6d7.netlify.app/
