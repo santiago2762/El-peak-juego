@@ -21,12 +21,12 @@
   <tr>
     <td align="center" width="50%">
       <img src="https://img.shields.io/badge/PLAZA%20ORBITAL-HUB%203D%20%7C%20CASINO%20%7C%20DEPORTES-0ea5e9?style=for-the-badge" alt="Plaza Orbital 3D" /><br><br>
-      <img src="public/assets/aistudio/IMG_0554_5a2f0dfb.png" alt="Operador Santiago - Plaza Orbital" width="380" /><br>
+      <img src="public/assets/plaza-orbital.png" alt="Plaza Orbital 3D Cyberpunk" width="380" /><br>
       <sub><b>Exploración 3D, Pista RC, Hoverbike, Fútbol y Básquet</b></sub>
     </td>
     <td align="center" width="50%">
       <img src="https://img.shields.io/badge/SECTOR%2040-CRONOS%20TITAN%20PM%20%7C%206%20CAP%C3%8DTULOS-f43f5e?style=for-the-badge" alt="Combate y Modo Historia" /><br><br>
-      <img src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" alt="Simulación APEX-40 y AI Studio" width="380" /><br>
+      <img src="public/assets/arena-jefe.png" alt="Combate en Arena 3D contra Titán" width="380" /><br>
       <sub><b>40 Sectores, 8 Jefes y Escape de APEX-40</b></sub>
     </td>
   </tr>
@@ -43,9 +43,16 @@
 
 </div>
 
-> **🌐 Enlace del Proyecto en Netlify:** [Abrir Vanguardia Cyber en Netlify](https://app.netlify.com/projects/heroic-donut-64f6d7/agent-runs/new)[cite: 1]
+> **🌐 Enlace Directo del Juego:** https://app.netlify.com/projects/heroic-donut-64f6d7/agent-runs/new
 
-> **Archivo Neural · Prisión Digital APEX-40:** Acción táctica 3D cyberpunk en tercera persona desarrollada con **React 19**, **Three.js**, **TypeScript**, **Tailwind CSS** y **Express**[cite: 1]. Recorre la Plaza Orbital, mejora tus atributos en la Bio-Forja, compite en minijuegos deportivos y de carreras RC, y derrota a **Cronos Titan PM - Forma Absoluta** en el Sector 40 para abrir el Protocolo de Escape hacia la realidad[cite: 1].
+> **Archivo Neural · Prisión Digital APEX-40:** Acción táctica 3D cyberpunk en tercera persona desarrollada con **React 19**, **Three.js**, **TypeScript**, **Tailwind CSS** y **Express**. Recorre la Plaza Orbital, mejora tus atributos en la Bio-Forja, compite en minijuegos deportivos y de carreras RC, y derrota a **Cronos Titan PM - Forma Absoluta** en el Sector 40 para abrir el Protocolo de Escape hacia la realidad.
+
+---
+
+## 🌐 Acceso y Enlace del Juego
+
+* **Enlace en Netlify:** [https://app.netlify.com/projects/heroic-donut-64f6d7/agent-runs/new](https://app.netlify.com/projects/heroic-donut-64f6d7/agent-runs/new)
+* **Plataformas compatibles:** Navegadores de escritorio y **iPad / tabletas / móviles** mediante controles táctiles adaptables (`TouchPad.tsx`).
 
 ---
 
@@ -54,7 +61,7 @@
 * ![Campaña](https://img.shields.io/badge/CAMPA%C3%91A%203D-40%20SECTORES%20%2B%20BOSS%20RUSH%20%2B%20SURVIVAL-00f0ff?style=flat-square) — Progresión en 8 actos con mutadores de arena (como *Gravedad Lunar*), portales de teletransporte, plataformas elevadas, zonas de curación, cajas de suministros y barriles explosivos/criogénicos
 * ![Arsenal](https://img.shields.io/badge/ARSENAL-11%20ARMAS%20%7C%20TRAJES%20%7C%20TENIS%20%7C%206%20DRONES-f43f5e?style=flat-square) — Equipamiento táctico desbloqueable con estadísticas únicas de daño, cadencia, velocidad, salto adicional, regeneración de escudo e imán recolector de créditos
 * ![MegaPlaza](https://img.shields.io/badge/MEGA%20PLAZA-HUB%203D%20INTERACTIVO-a855f7?style=flat-square) — Bio-Forja, Casino Cyber-Royale, Pista de Carreras RC, Hoverbike con circuito de 6 aros aéreos, Estadio de Fútbol y Básquetbol, Galería de Tiro, Nexo Café, Fuente, Parkour, Contratos y Salón de Logros
-* ![VozIA](https://img.shields.io/badge/VOZ%20IA%20%26%20AUDIO-GEMINI%20TTS%20%2B%20WEB%20AUDIO-fbbf24?style=flat-square) — Actuación de voz dramática en español vía `/api/tts` (`@google/genai`) y efectos de sonido procedurales en `soundManager.ts`[cite: 1]
+* ![VozIA](https://img.shields.io/badge/VOZ%20IA%20%26%20AUDIO-GEMINI%20TTS%20%2B%20WEB%20AUDIO-fbbf24?style=flat-square) — Actuación de voz dramática en español vía `/api/tts` (`@google/genai`) y efectos de sonido procedurales en `soundManager.ts`
 
 ```diff
 + 40 sectores progresivos divididos en 8 actos temáticos con jefes y mini-jefes únicos
@@ -170,8 +177,11 @@ El juego incluye detección automática de pantallas táctiles (`AUTO`, `ON`, `O
 
 ```text
 ├── public/
-│   └── assets/aistudio/
-│       └── IMG_0554_5a2f0dfb.png    # Retrato oficial de Santiago
+│   ├── assets/
+│   │   ├── aistudio/
+│   │   │   └── IMG_0554_5a2f0dfb.png    # Retrato oficial de Santiago
+│   │   ├── plaza-orbital.png            # Vista 3D de la Plaza Orbital
+│   │   └── arena-jefe.png               # Escena de combate contra Jefe Titán
 ├── src/
 │   ├── audio/
 │   │   └── soundManager.ts          # Sintetizador Web Audio API y gestor de voces
@@ -263,3 +273,9 @@ El juego incluye detección automática de pantallas táctiles (`AUTO`, `ON`, `O
 | `npm start` | Ejecuta el servidor en modo producción (`node server.ts`). |
 | `npm run lint` | Comprueba errores de tipado en todo el proyecto (`tsc --noEmit`). |
 | `npm run clean` | Elimina los archivos compilados (`dist` y `server.js`). |
+
+---
+
+## 🔗 Enlace Rápido
+
+👉 **Juega y revisa el proyecto aquí:** [https://app.netlify.com/projects/heroic-donut-64f6d7/agent-runs/new](https://app.netlify.com/projects/heroic-donut-64f6d7/agent-runs/new)
