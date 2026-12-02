@@ -1,113 +1,104 @@
-🏗️ El Camino del Ingeniero — 3D Cyber Edition
+# 🚀 Vanguardia Cyber: Protocolo Apex (El Camino del Ingeniero — 3D Cyber Edition)
 
-Videojuego de acción, aventura y progresión narrativa desarrollado en TypeScript, React y arquitectura de renderizado 3D (meshFactory.ts / GameEngine.ts). Esta edición evoluciona el concepto original de superación personal y formación profesional de Santiago hacia un entorno tridimensional cibernético con mundo central (Hub), modos de historia, minijuegos, radar táctico y soporte multitáctil completo para iPad y escritorio.
+Acción táctica 3D cyberpunk desarrollada con **React 19**, **Three.js**, **TypeScript**, **Tailwind CSS** y **Express**. Explora la Plaza Orbital, mejora tus atributos en la Bio-Forja, desafía mini-juegos deportivos y de carreras RC, y sobrevive a 40 sectores hostiles con 8 jefes titánicos para escapar de la simulación APEX-40.
 
-📋 Tabla de Contenidos
+---
 
-Visión General del Proyecto
+## ✨ Características Principales
 
-Arquitectura y Estructura del Repositorio
+* **40 Sectores Progresivos + 8 Jefes y Mini-Jefes:** Combate táctico 3D con mutadores de arena (Gravedad Lunar, entre otros), plataformas elevadas, portales de teletransporte, barriles explosivos/criogénicos y enfrentamientos finales contra *Cronos Titan PM - Forma Absoluta* en el Sector 40.
+* **Modo Historia (6 Capítulos):** Desbloquea la narrativa detrás de la prisión digital APEX-40 junto a Elena y enfréntate al Arquitecto del Sistema.
+* **Modos Extra de Combate:** *Sector Campaign*, *Boss Rush* y *Survival* (oleadas infinitas).
+* **Plaza Orbital Interactiva (Hub 3D):**
+  * **Arsenal y Equipamiento:** 11 armas (Pistola Táctica, Fusil Plasma, Subfusil Pulso, Escopeta Wolframio, Railgun Gauss, Lanzacohetes, Arco Tesla, Cañón Dual de Plasma, Cañón Antimateria, entre otras), 23 trajes de ingeniería, calzado táctico y 6 drones compañeros mejorables.
+  * **Bio-Forja (Upgrades):** Mejora Vitalidad, Escudo, Potencia de Fuego, Cadencia, Agilidad y Magnetismo.
+  * **Estadio Deportivo 3D:** Mini-juegos de Penales de Fútbol y Tiros de Básquetbol.
+  * **Pista RC & Hoverbike:** Carreras contra bots con mejoras de motor, nitro, manejo y chasis, además de circuito de aros aéreos y galería de tiro.
+  * **Casino Cyber-Royale, Contratos y Salón de Logros:** Monumentos holográficos 3D desbloqueables en la plaza y misiones diarias.
+* **Voces IA con Gemini TTS & Audio Procedural:** Sistema de actuación de voz en español mediante `@google/genai` (con perfiles para Comandante, Médica, Coach, DJ, Mecánico, Elena y El Arquitecto) y sintetizador de efectos sonoros integrado.
+* **Soporte Multiplataforma y Táctil (iPad / Móvil / PC):** Controles táctiles personalizables (Joystick virtual o D-Pad, escalado especial para iPad y opacidad ajustable) además de perfiles de teclado configurables.
 
-Sistemas y Mecánicas Principales
+---
 
-Interfaz y Modales de Usuario
+## 🛠️ Stack Tecnológico
 
-Controles y Soporte Táctil (iPad / Escritorio)
+* **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide Icons, Motion.
+* **Motor 3D:** Three.js (`three` + `@types/three`).
+* **Backend & IA:** Node.js, Express, `@google/genai` (endpoint `/api/tts` para síntesis de voz).
+* **Persistencia:** Sistema de perfiles de operador locales con PIN opcional de 4 dígitos (`localStorage`).
 
-Instalación y Ejecución Local
+---
 
-🎯 Visión General del Proyecto
+## 📂 Estructura del Proyecto
 
-Nombre del paquete: el-camino-del-ingeniero---3d-cyber-edition
-
-Stack Tecnológico: React (TSX), TypeScript, Vite, Bun (bun.lock), CSS moderno y un servidor backend ligero (server.ts).
-
-Motor Gráfico y de Juego: Motor 3D personalizado (src/game/GameEngine.ts) con fábrica procedural de mallas 3D (src/game/meshFactory.ts) y gestor de audio dedicado (src/audio/soundManager.ts).
-
-📂 Arquitectura y Estructura del Repositorio
-
-El proyecto está organizado en módulos desacoplados que separan la lógica del motor 3D, la gestión de estado/guardado, el sintetizador de audio y la capa de interfaz en React:
-
-el-camino-del-ingeniero---3d-cyber-edition/
-├── public/
-│   └── assets/aistudio/          # Recursos gráficos e imágenes de referencia
+```text
+├── public/assets/           # Recursos gráficos estáticos
 ├── src/
 │   ├── audio/
-│   │   └── soundManager.ts       # Motor de audio, efectos dinámicos y ambientación (71 KB)
-│   ├── components/               # Componentes React de HUD, menús y modales interactivos
-│   │   ├── AchievementsModal.tsx # Panel de logros desbloqueables
-│   │   ├── CasinoModal.tsx       # Minijuego de casino / gestión de riesgo
-│   │   ├── ContractsModal.tsx    # Sistema de contratos y misiones profesionales
-│   │   ├── ControlsModal.tsx     # Guía interactiva de controles y mapeo
-│   │   ├── GameOverModal.tsx     # Pantalla de derrota con retroalimentación
-│   │   ├── HUD.tsx               # Interfaz en tiempo real (salud, recursos, estado)
-│   │   ├── HubOverlay.tsx        # Interfaz del centro de operaciones (Hub)
-│   │   ├── IntroCinematicModal.tsx # Cinemática de introducción narrativa
-│   │   ├── NpcDialogModal.tsx    # Sistema de diálogos con personajes (NPCs)
-│   │   ├── PauseModal.tsx        # Menú de pausa y configuración
-│   │   ├── PortalModeModal.tsx   # Selector de portales y modos de juego
-│   │   ├── RcGarageModal.tsx     # Garaje de vehículos RC / drones de ingeniería
-│   │   ├── ShopModal.tsx         # Tienda de equipamiento, armas y trajes
-│   │   ├── StoryArchiveModal.tsx # Archivo de historia, registros y lore
-│   │   ├── StoryModeOverlay.tsx  # Superposición narrativa durante el modo historia
-│   │   ├── TacticalRadar.tsx     # Minimapa y radar táctico en tiempo real
-│   │   ├── TitleScreen.tsx       # Pantalla principal de inicio
-│   │   ├── TouchPad.tsx          # Controles virtuales multitáctiles para iPad
-│   │   ├── UpgradesModal.tsx     # Árbol y panel de mejoras de habilidades/equipo
-│   │   └── VictoryModal.tsx      # Pantalla de victoria y cierre de etapa
-│   ├── game/                     # Núcleo lógico, 3D y persistencia del juego
-│   │   ├── GameEngine.ts         # Bucle principal, físicas 3D, IA y colisiones (461 KB)
-│   │   ├── meshFactory.ts        # Generación de modelos 3D, escenarios y entidades (303 KB)
-│   │   ├── constants.ts          # Balanceo, parámetros de armas, enemigos y niveles (66 KB)
-│   │   ├── story.ts              # Guion, capítulos y progresión narrativa (20 KB)
-│   │   ├── types.ts              # Definiciones de tipos e interfaces TypeScript (19 KB)
-│   │   ├── achievements.ts       # Lógica y condiciones de logros (11 KB)
-│   │   ├── profiles.ts           # Gestión de perfiles de jugador (7 KB)
-│   │   ├── controls.ts           # Mapeo unificado de teclado, ratón y táctil (6.5 KB)
-│   │   └── saves.ts              # Sistema de guardado y carga de partidas (5.8 KB)
-│   ├── App.tsx                   # Orquestador principal de vistas y estado de la aplicación
-│   ├── index.css                 # Estilos globales y utilidades visuales
-│   └── main.tsx                  # Punto de entrada de React
-├── server.ts                     # Servidor local / backend auxiliar
-├── index.html                    # Documento HTML base
-├── package.json                  # Dependencias y scripts del proyecto
-├── tsconfig.json                 # Configuración del compilador TypeScript
-├── vite.config.ts                # Configuración del empaquetador Vite
-└── bun.lock                      # Archivo de bloqueo de dependencias (Bun)
+│   │   └── soundManager.ts  # Sintetizador de audio y reproducción de voces
+│   ├── components/          # 20 modales y pantallas (HUD, TouchPad, ShopModal, CasinoModal, HubOverlay, etc.)
+│   ├── game/
+│   │   ├── GameEngine.ts    # Motor principal 3D, físicas, IA de enemigos y colisiones
+│   │   ├── meshFactory.ts   # Generación procedural de modelos 3D, armas, jefes y escenarios
+│   │   ├── constants.ts     # Configuración de los 40 sectores, armas, trajes, drones y contratos
+│   │   ├── story.ts         # Cinemática inicial y capítulos del Modo Historia
+│   │   ├── achievements.ts  # Catálogo de logros y monumentos holográficos
+│   │   ├── controls.ts      # Mapeo de teclado y configuración táctil para iPad/Móvil
+│   │   ├── profiles.ts      # Gestión de cuentas de operador y guardado local
+│   │   └── types.ts         # Definiciones de tipos TypeScript
+│   ├── App.tsx              # Controlador principal de estados y vistas
+│   └── main.tsx             # Punto de entrada de React
+├── server.ts                # Servidor Express + integración con Gemini API TTS + Vite
+├── package.json
+└── .env.example
+```
 
+---
 
-⚙️ Sistemas y Mecánicas Principales
+## 🚀 Instalación y Ejecución Local
 
-Motor 3D y Construcción Procedural (GameEngine.ts & meshFactory.ts):
+### Requisitos previos
+* **Node.js** (v18 o superior) o **Bun**.
+* Una clave de API de Google Gemini (opcional, necesaria para habilitar las voces dinámicas de los personajes).
 
-Renderizado tridimensional de escenarios, personajes, enemigos, proyectiles y efectos visuales.
+### Pasos
+1. **Clona el repositorio:**
+   ```bash
+   git clone [https://github.com/TU_USUARIO/TU_REPOSITORIO.git](https://github.com/TU_USUARIO/TU_REPOSITORIO.git)
+   cd TU_REPOSITORIO
+   ```
 
-Gestión de cámaras, colisiones 3D, físicas de movimiento y combates contra enemigos y jefes finales.
+2. **Instala las dependencias:**
+   ```bash
+   npm install
+   # o si usas Bun:
+   bun install
+   ```
 
-Modo Historia y Exploración en Hub (story.ts, HubOverlay.tsx, PortalModeModal.tsx):
+3. **Configura las variables de entorno:**
+   Crea un archivo `.env` en la raíz del proyecto basado en `.env.example`:
+   ```env
+   GEMINI_API_KEY="TU_CLAVE_DE_GEMINI_AQUI"
+   APP_URL="http://localhost:3000"
+   ```
 
-Navegación desde un centro de mando (Hub) con acceso a portales de misión, diálogos con NPCs (NpcDialogModal.tsx), cinemáticas (IntroCinematicModal.tsx) y un archivo de historia (StoryArchiveModal.tsx).
+4. **Inicia el servidor de desarrollo:**
+   ```bash
+   npm run dev
+   ```
+   Abre `http://localhost:3000` en tu navegador.
 
-Economía, Contratos y Equipamiento (ShopModal.tsx, UpgradesModal.tsx, ContractsModal.tsx):
+---
 
-Sistema de contratos profesionales para obtener recursos, tienda de trajes/armas, mejoras permanentes y un garaje especializado (RcGarageModal.tsx).
+## 🎮 Controles Rápidos
 
-Minijuego de Riesgo (CasinoModal.tsx):
-
-Mecánica secundaria temática que contrasta la gestión responsable con los riesgos de la distracción y el azar.
-
-Persistencia y Perfiles (saves.ts, profiles.ts, achievements.ts):
-
-Guardado local de progreso, múltiples perfiles y seguimiento de logros desbloqueados.
-
-Motor de Audio (soundManager.ts):
-
-Sistema dedicado de efectos de sonido, retroalimentación de combate, interfaz y ambientación sonora.
-
-🎮 Controles y Soporte Táctil (iPad / Escritorio)
-
-El sistema (src/game/controls.ts y src/components/TouchPad.tsx) unifica las entradas para garantizar una experiencia fluida tanto en iPad como en PC:
-
-iPad / Pantallas Táctiles: Interfaz TouchPad ergonómica con joysticks/crucetas virtuales y botones de acción rápida optimizados para multitáctil.
-
-Teclado y Ratón: Soporte completo configurable y consultable desde ControlsModal.tsx.
+| Acción | Teclado (Estándar WASD) | iPad / Pantalla Táctil |
+| :--- | :--- | :--- |
+| **Moverse** | `W` `A` `S` `D` | Joystick Virtual / D-Pad izquierdo |
+| **Saltar** | `Espacio` | Botón de Salto |
+| **Agacharse / Esquivar** | `C` | Botón Agacharse |
+| **Disparar** | `X` | Botón de Disparo |
+| **Lanzar Bomba** | `G` | Botón de Bomba |
+| **Recargar** | `F` | Botón de Recarga |
+| **Cambiar Arma** | `Q` | Botón de Cambio de Arma |
+| **Interactuar (Plaza)** | `E` | Botón Contextual de Acción |
