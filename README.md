@@ -51,7 +51,7 @@
 
 ## 🌐 Acceso y Enlace del Juego
 
-* **Enlace en Netlify:** [https://app.netlify.com/projects/heroic-donut-64f6d7/agent-runs/new](https://app.netlify.com/projects/heroic-donut-64f6d7/agent-runs/new)
+* **Enlace en Netlify:** [[https://app.netlify.com/projects/heroic-donut-64f6d7/agent-runs/new](https://app.netlify.com/projects/heroic-donut-64f6d7/agent-runs/new)](https://zippy-rolypoly-85237b.netlify.app/) 
 * **Plataformas compatibles:** Navegadores de escritorio y **iPad / tabletas / móviles** mediante controles táctiles adaptables (`TouchPad.tsx`).
 
 ---
