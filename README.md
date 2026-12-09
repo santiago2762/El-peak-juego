@@ -43,7 +43,7 @@
 
 </div>
 
-> **🌐 Enlace Directo del Juego:** https://heroic-donut-64f6d7.netlify.app/
+> **🌐 Enlace Directo del Juego:** [https://heroic-donut-64f6d7.netlify.app/](https://zippy-rolypoly-85237b.netlify.app/)
 
 > **Archivo Neural · Prisión Digital APEX-40:** Acción táctica 3D cyberpunk en tercera persona desarrollada con **React 19**, **Three.js**, **TypeScript**, **Tailwind CSS** y **Express**. Recorre la Plaza Orbital, mejora tus atributos en la Bio-Forja, compite en minijuegos deportivos y de carreras RC, y derrota a **Cronos Titan PM - Forma Absoluta** en el Sector 40 para abrir el Protocolo de Escape hacia la realidad.
 
